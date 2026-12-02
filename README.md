@@ -9,12 +9,14 @@ Personal portfolio of **Anas Abu Nahel**, full-stack developer (React · Django 
 ## Highlights
 
 - **Interactive "request console"**: visitors pick what they need (online store, AI assistant, booking system…) and get a response pointing to the real project I built for it.
-- **Bilingual, English and Arabic**, with a full right-to-left layout. The language is remembered and defaults to the browser's.
+- **Bilingual, English and Arabic**, with a full right-to-left layout and Arabic typography set in Readex Pro (larger size, generous leading, no letter-spacing).
+- **Light and dark mode**: follows the device setting, remembers the visitor's choice, and applies before the first paint (no flash).
 - **Contact form that writes your WhatsApp message**: a short project brief (need, budget, details) opens WhatsApp ready to send. There's no backend, so nothing is stored.
 - Accessible (keyboard focus, ARIA radios, reduced-motion support), responsive down to 320px, and SEO-ready (meta tags, Open Graph, `Person` structured data).
+- Hardened for a static host: a strict Content-Security-Policy (the one inline script is allowed by its SHA-256 hash), a Referrer-Policy, and `form-action 'none'`.
 - Lightweight: React + Tailwind, WebP screenshots (≈ 40 KB each), ~60 KB of gzipped JavaScript.
 
-![Arabic version](docs/hero-ar.png)
+![Arabic version, dark mode](docs/hero-ar.png)
 
 ## Projects featured
 

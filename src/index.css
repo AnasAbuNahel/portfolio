@@ -1,44 +1,91 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --color-mist: #eef2f1;
-  --color-ink: #16202a;
-  --color-slate-ink: #4a5866;
-  --color-sea: #0b4f6c;
-  --color-sea-deep: #083a50;
-  --color-olive: #5b6b2e;
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic tokens: components use these names, each theme supplies the values. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-olive: var(--olive);
   --color-sun: #f2c14e;
+  --color-sea-deep: #083a50;
+  --font-sans: var(--font-body);
+  --font-head: var(--font-heading);
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
+:root {
+  color-scheme: light;
+  --bg: #f3f6f6;
+  --surface: #ffffff;
+  --surface-2: #e8eeee;
+  --fg: #13202b;
+  --muted: #4a5a67;
+  --line: rgb(19 32 43 / 0.1);
+  --accent: #0b4f6c;        /* links, icons, highlights */
+  --accent-strong: #0b4f6c; /* filled buttons (white text) */
+  --olive: #56662a;
+  --shadow: 0 28px 60px -32px rgb(8 58 80 / 0.45);
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-heading: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #08131b;
+  --surface: #0e1d28;
+  --surface-2: #122634;
+  --fg: #e6eef2;
+  --muted: #9db0bd;
+  --line: rgb(230 238 242 / 0.1);
+  --accent: #6cc3e6;
+  --accent-strong: #1b6a8c;
+  --olive: #a9bd6b;
+  --shadow: 0 28px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+/* Arabic: Readex Pro, a slightly larger size and generous leading. No letter-spacing,
+   because tracking breaks the joins between Arabic letters. */
+[lang="ar"] {
+  --font-body: "Readex Pro", "IBM Plex Sans", system-ui, sans-serif;
+  --font-heading: "Readex Pro", "IBM Plex Sans", system-ui, sans-serif;
+}
+[lang="ar"] body { font-size: 1.0625rem; line-height: 1.9; }
+[lang="ar"] * { letter-spacing: 0 !important; }
+[lang="ar"] :is(h1, h2, h3) { line-height: 1.4; }
+[lang="ar"] .copy { font-weight: 300; line-height: 2; }
+
 @layer base {
-  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-mist font-sans text-ink; font-feature-settings: "ss01"; }
-  [dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", ui-sans-serif, sans-serif; }
-  :focus-visible { @apply outline-2 outline-offset-2 outline-sea; }
-  ::selection { @apply bg-sun text-ink; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-bg font-sans text-fg transition-colors duration-300; }
+  h1, h2, h3 { font-family: var(--font-heading); }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  ::selection { @apply bg-sun text-[#13202b]; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 }
 
-@utility wrap {
-  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
-}
+@utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
 @utility btn-sun {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sun px-5 py-3 text-[15px] font-semibold text-ink transition hover:brightness-95 active:translate-y-px;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sun px-5 py-3 text-[15px] font-semibold text-[#13202b] shadow-[0_10px_30px_-12px_rgb(242_193_78/.7)] transition hover:brightness-95 active:translate-y-px;
 }
 @utility btn-sea {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sea px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-sea-deep active:translate-y-px;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent-strong px-5 py-3 text-[15px] font-semibold text-white transition hover:brightness-110 active:translate-y-px;
 }
 @utility btn-line {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink/15 px-5 py-3 text-[15px] font-semibold transition hover:border-ink/40 active:translate-y-px;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line px-5 py-3 text-[15px] font-semibold transition hover:border-accent hover:text-accent active:translate-y-px;
 }
+@utility card { @apply rounded-2xl border border-line bg-surface; }
 
 @keyframes caret { 50% { opacity: 0; } }
-.caret::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-inline-start: 2px; vertical-align: -.15em; background: var(--color-sun); animation: caret 1s steps(1) infinite; }
-
+.caret::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-inline-start: 2px; vertical-align: -.15em; background: #f2c14e; animation: caret 1s steps(1) infinite; }
 @keyframes found { from { box-shadow: 0 0 0 0 rgb(242 193 78 / .9); } to { box-shadow: 0 0 0 18px rgb(242 193 78 / 0); } }
 .found { animation: found 1.2s ease-out 2; }
