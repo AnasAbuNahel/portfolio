@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-mist: #eef2f1;
+  --color-ink: #16202a;
+  --color-slate-ink: #4a5866;
+  --color-sea: #0b4f6c;
+  --color-sea-deep: #083a50;
+  --color-olive: #5b6b2e;
+  --color-sun: #f2c14e;
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-mist font-sans text-ink; font-feature-settings: "ss01"; }
+  [dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", ui-sans-serif, sans-serif; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-sea; }
+  ::selection { @apply bg-sun text-ink; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn-sun {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sun px-5 py-3 text-[15px] font-semibold text-ink transition hover:brightness-95 active:translate-y-px;
+}
+@utility btn-sea {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-sea px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-sea-deep active:translate-y-px;
+}
+@utility btn-line {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-ink/15 px-5 py-3 text-[15px] font-semibold transition hover:border-ink/40 active:translate-y-px;
+}
+
+@keyframes caret { 50% { opacity: 0; } }
+.caret::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-inline-start: 2px; vertical-align: -.15em; background: var(--color-sun); animation: caret 1s steps(1) infinite; }
+
+@keyframes found { from { box-shadow: 0 0 0 0 rgb(242 193 78 / .9); } to { box-shadow: 0 0 0 18px rgb(242 193 78 / 0); } }
+.found { animation: found 1.2s ease-out 2; }
