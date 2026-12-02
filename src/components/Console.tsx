@@ -47,7 +47,7 @@ export function Console({ lang, t, onShow }: Props): ReactElement {
   return (
     <div className="relative">
       <p className="font-semibold">{t.consoleAsk}</p>
-      <p className="text-sm text-slate-ink">{t.consoleHint}</p>
+      <p className="text-sm text-muted">{t.consoleHint}</p>
       <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label={t.consoleAsk}>
         {PROJECTS.map((p) => {
           const on = p.id === active.id;
@@ -58,7 +58,7 @@ export function Console({ lang, t, onShow }: Props): ReactElement {
               role="radio"
               aria-checked={on}
               onClick={() => pick(p)}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${on ? "border-sea bg-sea text-white" : "border-ink/15 bg-white hover:border-sea/60"}`}
+              className={`rounded-full border px-3.5 py-1.5 text-sm font-medium transition ${on ? "border-accent-strong bg-accent-strong text-white" : "border-line bg-surface hover:border-accent"}`}
             >
               {p.need[lang]}
             </button>
@@ -66,7 +66,7 @@ export function Console({ lang, t, onShow }: Props): ReactElement {
         })}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-xl bg-sea-deep text-[13px] leading-relaxed text-white shadow-[0_30px_60px_-30px_rgb(8_58_80/.6)]" dir="ltr">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-white/5 bg-sea-deep dark:bg-[#0b2232] text-[13px] leading-relaxed text-white shadow-[0_30px_60px_-30px_rgb(8_58_80/.6)]" dir="ltr">
         <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
           <span className="size-2.5 rounded-full bg-white/20" />
           <span className="size-2.5 rounded-full bg-white/20" />
