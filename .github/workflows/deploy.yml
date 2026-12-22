@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * *" # refresh the GitHub repository list
 
 permissions:
   contents: read
@@ -25,6 +27,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Refresh the GitHub repository list
+        run: node scripts/repos.mjs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: npm run lint
       - run: npm test
       - run: npm run build

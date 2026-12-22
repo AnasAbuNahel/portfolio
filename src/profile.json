@@ -1,0 +1,217 @@
+{
+  "rev": 1797949882575,
+  "photo": "profile/photo-1797949882575.jpg",
+  "palette": "olive",
+  "name": {
+    "ar": "أنس أبو نحل",
+    "en": "Anas Abu Nahel"
+  },
+  "title": {
+    "ar": "مطوّر Full-Stack",
+    "en": "Full-stack developer"
+  },
+  "location": {
+    "ar": "غزة، فلسطين",
+    "en": "Gaza, Palestine"
+  },
+  "available": {
+    "ar": "متاح لمشاريع العمل الحر والوظائف بدوام كامل، عن بُعد أو في دول الخليج",
+    "en": "Available for freelance projects and full-time roles, remote or in the GCC"
+  },
+  "headline": {
+    "ar": "أبني تطبيقات ويب تعتمد عليها أعمالك.",
+    "en": "I build the web apps businesses run on."
+  },
+  "intro": {
+    "ar": "متاجر إلكترونية، ومساعدون بالذكاء الاصطناعي، وفوترة إلكترونية متوافقة مع الزكاة، وأنظمة طلب للمطاعم، وأنظمة حجز، ولوحات تقارير؛ أصمّمها وأبنيها وأختبرها كاملةً، لتكون آمنة وسريعة من اليوم الأول.",
+    "en": "Online stores, AI assistants, ZATCA e-invoicing, restaurant ordering, booking systems and dashboards: designed, built and tested end to end, so they're secure and fast from day one."
+  },
+  "contact": {
+    "whatsapp": "972566838121",
+    "email": "anasabunahel8@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/anas-abu-nahel-000188216",
+    "github": "https://github.com/AnasAbuNahel"
+  },
+  "about": [
+    {
+      "ar": "أنا أنس أبو نحل، مطوّر Full-Stack من غزة، فلسطين. حاصل على بكالوريوس تكنولوجيا المعلومات (تخصص تطوير البرمجيات) من الجامعة الإسلامية بغزة، وأعمل مطوّراً مستقلاً منذ عام 2024.",
+      "en": "I'm Anas Abu Nahel, a full-stack developer from Gaza, Palestine. I hold a bachelor's degree in Information Technology (Software Development) from the Islamic University of Gaza and have worked as a freelance developer since 2024."
+    },
+    {
+      "ar": "قبل ذلك عملت في مجال البيانات مسؤولاً للبيانات والمعلومات: أنظّف السجلات وأتحقق من صحتها وأبني التقارير. تعلّمت من ذلك الاهتمام بالتفاصيل: مدخلات مُتحقَّق منها، ورسائل خطأ واضحة، وأرقام دقيقة.",
+      "en": "Before that I worked with data as a Data & Information Officer, cleaning and validating records and building reports. It taught me to care about details: validated input, clear error messages, and numbers that add up."
+    }
+  ],
+  "timeline": [
+    {
+      "when": {
+        "ar": "2024 – الآن",
+        "en": "2024 – now"
+      },
+      "what": {
+        "ar": "مطوّر Full-Stack مستقل",
+        "en": "Full-Stack Developer, freelance"
+      },
+      "where": {
+        "ar": "تطبيقات ويب لعملاء عن بُعد باستخدام React، Django، Flask.",
+        "en": "Web applications with React, Django and Flask for remote clients."
+      }
+    },
+    {
+      "when": {
+        "ar": "2025",
+        "en": "2025"
+      },
+      "what": {
+        "ar": "بكالوريوس تكنولوجيا المعلومات – تطوير البرمجيات",
+        "en": "B.IT, Software Development"
+      },
+      "where": {
+        "ar": "الجامعة الإسلامية بغزة · التقدير: جيد جداً",
+        "en": "Islamic University of Gaza · Grade: Very Good"
+      }
+    },
+    {
+      "when": {
+        "ar": "2023",
+        "en": "2023"
+      },
+      "what": {
+        "ar": "مسؤول بيانات ومعلومات",
+        "en": "Data & Information Officer"
+      },
+      "where": {
+        "ar": "جمعية أمجاد (ACCDA)، غزة: قواعد البيانات وجودة البيانات والتقارير.",
+        "en": "Amjaad Association (ACCDA), Gaza: databases, data quality and reporting."
+      }
+    }
+  ],
+  "services": [
+    {
+      "title": {
+        "ar": "المتاجر الإلكترونية",
+        "en": "Online stores"
+      },
+      "text": {
+        "ar": "كتالوج وسلة مشتريات ودفع إلكتروني وكوبونات، ولوحة تحكم تعرض ما يُباع أكثر.",
+        "en": "Catalog, cart, online payments, coupons and an admin dashboard that shows what's selling."
+      }
+    },
+    {
+      "title": {
+        "ar": "مساعدو الذكاء الاصطناعي",
+        "en": "AI assistants"
+      },
+      "text": {
+        "ar": "شات بوت يجيب من مستنداتك وبياناتك، ويوضّح مصدر كل إجابة.",
+        "en": "Chatbots that answer from your own documents and data, and show where each answer came from."
+      }
+    },
+    {
+      "title": {
+        "ar": "الحجوزات والمواعيد",
+        "en": "Booking & scheduling"
+      },
+      "text": {
+        "ar": "مواعيد وحجوزات وتذكيرات للعيادات والصالونات وشركات الخدمات.",
+        "en": "Appointments, reservations and reminders for clinics, salons and service businesses."
+      }
+    },
+    {
+      "title": {
+        "ar": "لوحات التقارير",
+        "en": "Dashboards & reports"
+      },
+      "text": {
+        "ar": "تحويل ملفات Excel وقواعد البيانات إلى رسوم بيانية ومؤشرات وتقارير واضحة.",
+        "en": "Spreadsheets and databases turned into clear charts, KPIs and exports."
+      }
+    },
+    {
+      "title": {
+        "ar": "أنظمة SaaS والأدوات الداخلية",
+        "en": "SaaS & internal tools"
+      },
+      "text": {
+        "ar": "تطبيقات متعددة المستخدمين بصلاحيات وتحديث فوري وسجلّ للنشاط.",
+        "en": "Multi-user apps with roles, real-time updates and an activity log."
+      }
+    },
+    {
+      "title": {
+        "ar": "الـ API والتكاملات",
+        "en": "APIs & integrations"
+      },
+      "text": {
+        "ar": "واجهات REST، وبوابات الدفع، والبريد الإلكتروني، وربط موثوق بالخدمات الخارجية.",
+        "en": "REST APIs, payment gateways, email and third-party services, connected reliably."
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": {
+        "ar": "الواجهات",
+        "en": "Front end"
+      },
+      "items": {
+        "ar": "React، TypeScript، JavaScript، Tailwind CSS، React Query",
+        "en": "React, TypeScript, JavaScript, Tailwind CSS, React Query"
+      }
+    },
+    {
+      "name": {
+        "ar": "الخوادم",
+        "en": "Back end"
+      },
+      "items": {
+        "ar": "Python، Django، Django REST Framework، Flask، WebSockets",
+        "en": "Python, Django, Django REST Framework, Flask, WebSockets"
+      }
+    },
+    {
+      "name": {
+        "ar": "الذكاء الاصطناعي",
+        "en": "AI"
+      },
+      "items": {
+        "ar": "Claude API، RAG، Embeddings",
+        "en": "Claude API, retrieval-augmented generation (RAG), embeddings"
+      }
+    },
+    {
+      "name": {
+        "ar": "البيانات",
+        "en": "Data"
+      },
+      "items": {
+        "ar": "PostgreSQL، MySQL، Redis، pandas، SQL",
+        "en": "PostgreSQL, MySQL, Redis, pandas, SQL"
+      }
+    },
+    {
+      "name": {
+        "ar": "التسليم",
+        "en": "Delivery"
+      },
+      "items": {
+        "ar": "Docker، GitHub Actions، pytest، Vitest، Linux",
+        "en": "Docker, GitHub Actions, pytest, Vitest, Linux"
+      }
+    }
+  ],
+  "languages": {
+    "ar": "اللغات: العربية (اللغة الأم)، الإنجليزية (متوسط)",
+    "en": "Languages: Arabic (native), English (intermediate)"
+  },
+  "projects": [
+    "fatoora",
+    "aqari",
+    "wajba",
+    "shopcraft",
+    "docmind",
+    "teamflow",
+    "bookly",
+    "insightboard"
+  ]
+}

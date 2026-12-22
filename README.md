@@ -8,15 +8,19 @@ Personal portfolio of **Anas Abu Nahel**, full-stack developer (React · Django 
 
 ## Highlights
 
-- **Interactive "request console"**: visitors pick what they need (online store, AI assistant, booking system…) and get a response pointing to the real project I built for it.
-- **Bilingual, English and Arabic**, with a full right-to-left layout and Arabic typography set in Readex Pro (larger size, generous leading, no letter-spacing).
-- **Light and dark mode**: follows the device setting, remembers the visitor's choice, and applies before the first paint (no flash).
-- **Contact form that writes your WhatsApp message**: a short project brief (need, budget, details) opens WhatsApp ready to send. There's no backend, so nothing is stored.
-- Accessible (keyboard focus, ARIA radios, reduced-motion support), responsive down to 320px, and SEO-ready (meta tags, Open Graph, `Person` structured data).
-- Hardened for a static host: a strict Content-Security-Policy (the one inline script is allowed by its SHA-256 hash), a Referrer-Policy, and `form-action 'none'`.
-- Lightweight: React + Tailwind, WebP screenshots (≈ 40 KB each), ~60 KB of gzipped JavaScript.
+- **Project picker**: visitors choose what they need (online store, AI assistant, booking system) and see the real project I built for it.
+- **Editable from the browser** at [`/edit/`](https://anasabunahel.github.io/portfolio/edit/): photo, colours, text, experience, services, skills and project order, with a live preview.
+- **Every public repository**, searchable and refreshed from GitHub daily.
+- **Arabic and English**, with a full right-to-left layout, set in Baloo Bhaijaan 2 and Rubik. Fonts are served from the site itself.
+- **Four colour schemes**, each with a light and a dark version that follows the device setting.
+- **Contact form that writes your WhatsApp message.** There's no backend, so nothing is stored.
+- **Strict Content-Security-Policy** on both pages.
 
-![Arabic version, dark mode](docs/hero-ar.png)
+## How editing works
+
+All editable content is in `src/profile.json`. The editor page publishes changes as a single commit through the GitHub API, using a fine-grained token that the owner pastes in. The token needs *Contents: Read and write* on this repository only. The page never stores it, and without it nobody can publish. Publishing stops if the site changed since the edits began, and the build checks the content again before it goes live.
+
+![Arabic version](docs/hero-ar.png)
 
 ## Projects featured
 
@@ -27,6 +31,8 @@ Personal portfolio of **Anas Abu Nahel**, full-stack developer (React · Django 
 | [TeamFlow](https://github.com/AnasAbuNahel/teamflow-saas) | Real-time project management | React, Django Channels, WebSockets |
 | [Bookly](https://github.com/AnasAbuNahel/bookly-appointments) | Appointment booking | React, Flask, PostgreSQL |
 | [InsightBoard](https://github.com/AnasAbuNahel/insightboard) | Sales analytics dashboard | React, Django, pandas |
+
+The site also features [Fatoora](https://github.com/AnasAbuNahel/Fatoora), [Aqari](https://github.com/AnasAbuNahel/Aqari) and [Wajba](https://github.com/AnasAbuNahel/Wajba), built for the Gulf market.
 
 ## Run locally
 
