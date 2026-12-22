@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LAB } from "./lab";
 import { SHOTS } from "./shots";
 import { existsSync } from "node:fs";
 import { CONTACT, PROJECTS, T, TOTAL_TESTS, whatsappLink } from "./content";
@@ -32,5 +33,13 @@ describe("content", () => {
       }
     }
     expect(TOTAL_TESTS).toBe(PROJECTS.reduce((s, p) => s + p.tests, 0));
+  });
+
+  it("every daily build has a published demo and covers, newest first", () => {
+    for (const { slug } of LAB) {
+      for (const f of ["index.html", "cover-en.webp", "cover-ar.webp"]) expect(existsSync(`public/lab/${slug}/${f}`), `${slug}/${f}`).toBe(true);
+    }
+    const dates = LAB.map((l) => l.date);
+    expect(dates).toEqual([...dates].sort().reverse());
   });
 });

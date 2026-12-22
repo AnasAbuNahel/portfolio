@@ -222,6 +222,9 @@ export const T = {
     workText: "Each project is complete: interface, API, database, tests and deployment setup. Open the code and see for yourself.",
     viewCode: "View code",
     testsLabel: (n: number) => `${n} automated tests`,
+    labTitle: "Daily builds",
+    labText: "Small, useful tools I build and publish one at a time. Each one runs in your browser, so try it right here.",
+    labTry: "Try it live",
     earlierTitle: "Earlier projects",
     whyTitle: "Why clients work with me",
     why: [
@@ -319,6 +322,9 @@ export const T = {
     workText: "كل مشروع متكامل: واجهة، وAPI، وقاعدة بيانات، واختبارات، وإعداد للنشر. الكود متاح؛ افتحه وتحقّق بنفسك.",
     viewCode: "شاهد الكود",
     testsLabel: (n: number) => `${n} اختباراً آلياً`,
+    labTitle: "أعمال يومية",
+    labText: "أدوات صغيرة ومفيدة أبنيها وأنشرها تباعاً. كلها تعمل في متصفحك، فجرّبها مباشرة من هنا.",
+    labTry: "جرّبها الآن",
     earlierTitle: "مشاريع سابقة",
     whyTitle: "لماذا يعمل العملاء معي",
     why: [
