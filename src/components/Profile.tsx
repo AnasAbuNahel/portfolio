@@ -9,8 +9,8 @@ const ICONS: Record<Key, LucideIcon> = { top: Home, work: LayoutGrid, daily: Spr
 export interface BarProps { lang: Lang; t: Copy; profile: Profile; dark: boolean; onLang: () => void; onDark: () => void }
 
 /** The owner's photo, or their first name until one is added. */
-export function Portrait({ profile, lang, className = "" }: { profile: Profile; lang: Lang; className?: string }): ReactElement {
-  if (profile.photo) return <img src={photoUrl(profile.photo)} alt={profile.name[lang]} className={`object-cover object-top ${className}`} />;
+export function Portrait({ profile, lang, className = "", decorative = false }: { profile: Profile; lang: Lang; className?: string; decorative?: boolean }): ReactElement {
+  if (profile.photo) return <img src={photoUrl(profile.photo)} alt={decorative ? "" : profile.name[lang]} className={`object-cover object-top ${className}`} />;
   return (
     <span className={`relative block overflow-hidden bg-pop text-ink [container-type:size] ${className}`} aria-hidden>
       <span className="absolute inset-0 grid place-items-center text-[42cqmin] font-extrabold leading-none">{profile.name[lang].split(" ")[0]}</span>
@@ -78,7 +78,7 @@ export function TopBar(props: BarProps & { now: string }): ReactElement {
     <header className="on-panel sticky top-0 z-40 bg-panel text-white lg:hidden" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
       <div className="flex h-16 items-center gap-1 px-4">
         <a href="#top" className="me-auto flex min-w-0 items-center gap-2.5 font-bold">
-          <Portrait profile={profile} lang={lang} className="size-10 shrink-0 rounded-xl" />
+          <Portrait decorative profile={profile} lang={lang} className="size-10 shrink-0 rounded-xl" />
           <span className="truncate leading-normal">{profile.name[lang]}</span>
         </a>
         <Toggles {...props} />

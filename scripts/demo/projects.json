@@ -1,0 +1,213 @@
+[
+  {
+    "id": "fatoora",
+    "dir": "Fatoora",
+    "kind": "django",
+    "packages": [],
+    "accounts": [
+      {
+        "label": {
+          "ar": "حساب المنشأة",
+          "en": "Business account"
+        },
+        "email": "demo@fatoora.dev",
+        "password": "DemoPass123!"
+      }
+    ],
+    "login": true,
+    "commit": "048492614a019642e9a653bbbf9c0b27288c97ec"
+  },
+  {
+    "id": "aqari",
+    "dir": "Aqari",
+    "kind": "django",
+    "packages": [
+      "pillow"
+    ],
+    "accounts": [
+      {
+        "label": {
+          "ar": "وسيط",
+          "en": "Broker"
+        },
+        "email": "agent@aqari.dev",
+        "password": "DemoPass123!"
+      },
+      {
+        "label": {
+          "ar": "مشترٍ",
+          "en": "Buyer"
+        },
+        "email": "buyer@aqari.dev",
+        "password": "DemoPass123!"
+      },
+      {
+        "label": {
+          "ar": "مشرف",
+          "en": "Moderator"
+        },
+        "email": "admin@aqari.dev",
+        "password": "DemoPass123!"
+      }
+    ],
+    "login": false,
+    "commit": "fc69d988f7f5f670d851d8632a38d7d0c19d60a0"
+  },
+  {
+    "id": "wajba",
+    "dir": "Wajba",
+    "kind": "flask",
+    "packages": [
+      "pydantic"
+    ],
+    "accounts": [
+      {
+        "label": {
+          "ar": "المطبخ",
+          "en": "Kitchen"
+        },
+        "email": "kitchen@wajba.dev",
+        "password": "DemoPass123!"
+      },
+      {
+        "label": {
+          "ar": "المالك",
+          "en": "Owner"
+        },
+        "email": "admin@wajba.dev",
+        "password": "DemoPass123!"
+      }
+    ],
+    "login": false,
+    "commit": "8cc364dbaefc3e4d2802723b4849d7f3a4e92beb"
+  },
+  {
+    "id": "shopcraft",
+    "dir": "shopcraft-ecommerce",
+    "kind": "django",
+    "packages": [],
+    "accounts": [
+      {
+        "label": {
+          "ar": "زبون",
+          "en": "Customer"
+        },
+        "email": "demo@shopcraft.dev",
+        "password": "Demo12345!"
+      },
+      {
+        "label": {
+          "ar": "مدير المتجر",
+          "en": "Store admin"
+        },
+        "email": "admin@shopcraft.dev",
+        "password": "Admin12345!"
+      }
+    ],
+    "login": false,
+    "commit": "8c35be31c6bdb1bd0b2b1978c0e3a4b3102e2d20"
+  },
+  {
+    "id": "docmind",
+    "dir": "docmind-ai",
+    "kind": "flask",
+    "packages": [
+      "pydantic",
+      "numpy"
+    ],
+    "accounts": [
+      {
+        "label": {
+          "ar": "حساب تجريبي",
+          "en": "Demo account"
+        },
+        "email": "demo@docmind.dev",
+        "password": "Demo12345!"
+      }
+    ],
+    "login": true,
+    "commit": "36383efcef2a905b0f9f2c31425c3a82dd2c25c2"
+  },
+  {
+    "id": "teamflow",
+    "dir": "teamflow-saas",
+    "kind": "django",
+    "packages": [],
+    "accounts": [
+      {
+        "label": {
+          "ar": "المالك",
+          "en": "Owner"
+        },
+        "email": "owner@teamflow.dev",
+        "password": "Demo12345!"
+      },
+      {
+        "label": {
+          "ar": "مدير",
+          "en": "Admin"
+        },
+        "email": "lead@teamflow.dev",
+        "password": "Demo12345!"
+      },
+      {
+        "label": {
+          "ar": "عضو",
+          "en": "Member"
+        },
+        "email": "dev@teamflow.dev",
+        "password": "Demo12345!"
+      },
+      {
+        "label": {
+          "ar": "عميل (مشاهدة فقط)",
+          "en": "Client (view only)"
+        },
+        "email": "client@teamflow.dev",
+        "password": "Demo12345!"
+      }
+    ],
+    "login": true,
+    "commit": "e87424269d094eb908a16a1ac7a94af9ec175795"
+  },
+  {
+    "id": "bookly",
+    "dir": "bookly-appointments",
+    "kind": "flask",
+    "packages": [
+      "pydantic"
+    ],
+    "accounts": [
+      {
+        "label": {
+          "ar": "مدير المركز",
+          "en": "Clinic admin"
+        },
+        "email": "admin@bookly.dev",
+        "password": "Admin12345!"
+      }
+    ],
+    "login": false,
+    "commit": "78854d337423b95e760dc7de74e626bbb9e6f642"
+  },
+  {
+    "id": "insightboard",
+    "dir": "insightboard",
+    "kind": "django",
+    "packages": [
+      "pandas"
+    ],
+    "accounts": [
+      {
+        "label": {
+          "ar": "محلّل",
+          "en": "Analyst"
+        },
+        "email": "demo@insightboard.dev",
+        "password": "Demo12345!"
+      }
+    ],
+    "login": true,
+    "commit": "4111e72e79ae6960587031392dfc585633bfe2bb"
+  }
+]

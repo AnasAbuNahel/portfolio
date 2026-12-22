@@ -211,6 +211,9 @@ export const T = {
     workTitle: "Selected work",
     workText: "Each project is complete: interface, API, database, tests and deployment setup. Open the code and see for yourself.",
     viewCode: "View code",
+    tryIt: "Try it live",
+    githubTry: "Try it",
+    tryHint: "Opens in a new tab with sample data. No sign-up needed.",
     testsLabel: (n: number) => `${n} automated tests`,
     labTitle: "Daily builds",
     labText: "Small, useful tools I build and publish one at a time. Each one runs in your browser, so try it right here.",
@@ -286,6 +289,9 @@ export const T = {
     workTitle: "مختارات من أعمالي",
     workText: "كل مشروع متكامل: واجهة، وAPI، وقاعدة بيانات، واختبارات، وإعداد للنشر. الكود متاح؛ افتحه وتحقّق بنفسك.",
     viewCode: "شاهد الكود",
+    tryIt: "جرّب المشروع",
+    githubTry: "جرّبه",
+    tryHint: "يفتح في صفحة جديدة ببيانات جاهزة، دون تسجيل.",
     testsLabel: (n: number) => `${n} اختباراً آلياً`,
     labTitle: "أعمال يومية",
     labText: "أدوات صغيرة ومفيدة أبنيها وأنشرها تباعاً. كلها تعمل في متصفحك، فجرّبها مباشرة من هنا.",
@@ -359,3 +365,6 @@ export const shownProjects = (profile: Profile): Project[] => {
   const list = profile.projects.flatMap((id) => PROJECTS.filter((p) => p.id === id));
   return list.length > 0 ? list : PROJECTS;
 };
+
+/** Each featured project runs in the visitor's browser (built by scripts/demo). */
+export const demoLink = (id: string): string => `${import.meta.env.BASE_URL}demo/${id}/`;

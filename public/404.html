@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" /><title>Page not found</title>
+<script>
+  // A link to a page inside a demo: open the demo, which then shows that page.
+  var m = /^(\/portfolio\/demo\/[a-z]+\/)([^?#]+)/.exec(location.pathname);
+  if (m && !/\.[a-z0-9]+$/i.test(m[2])) location.replace(m[1] + "?open=" + encodeURIComponent(m[2] + location.search));
+</script>
+<style>body{font:18px/1.7 system-ui,Tahoma,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#13372b;color:#fff}a{color:#ffb46b}</style></head>
+<body><main><h1>الصفحة غير موجودة<br />Page not found</h1><p><a href="/portfolio/">البورتفوليو / Portfolio</a></p></main></body></html>

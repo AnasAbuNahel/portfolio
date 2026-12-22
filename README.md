@@ -22,6 +22,19 @@ All editable content is in `src/profile.json`. The editor page publishes changes
 
 ![Arabic version](docs/hero-ar.png)
 
+## Live demos
+
+Every featured project opens at `/portfolio/demo/<id>/` with sample data and no sign-up. Nothing is hosted: the project's real React build is served as static files, and its real Django or Flask backend runs in the visitor's browser through [Pyodide](https://pyodide.org). A service worker passes `/api` requests to it, and changes are kept in that browser only, until "Start over". AI answers and card payments use each project's demo mode.
+
+`scripts/demo/build.py` builds them from the commits pinned in `scripts/demo/projects.json`, and the deploy workflow repeats that once a day so the sample dates stay fresh. To show a newer version of a project, update its commit there.
+
+```bash
+npm run build
+python3 scripts/demo/build.py   # Python 3.13, writes .demo/out
+cp -r .demo/out dist/demo
+npm run preview
+```
+
 ## Projects featured
 
 | Project | What it is | Stack |
