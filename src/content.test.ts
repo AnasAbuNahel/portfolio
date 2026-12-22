@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { responseBody } from "./response";
+import { SHOTS } from "./shots";
+import { existsSync } from "node:fs";
 import { CONTACT, PROJECTS, T, TOTAL_TESTS, whatsappLink } from "./content";
 
 describe("content", () => {
@@ -20,9 +21,16 @@ describe("content", () => {
     expect(text).not.toContain("Budget");
   });
 
-  it("console response lists the real repo", () => {
-    const body = JSON.parse(responseBody(PROJECTS[0]));
-    expect(body.repo).toBe("github.com/AnasAbuNahel/shopcraft-ecommerce");
+  it("every project has screens, and every screen file exists", () => {
+    for (const p of PROJECTS) {
+      const shots = SHOTS[p.id] ?? [];
+      expect(shots.some((s) => !s.phone), p.id).toBe(true);
+      for (const s of shots) {
+        expect(existsSync(`public/${s.src}.webp`), s.src).toBe(true);
+        expect(existsSync(`public/${s.src}-t.webp`), s.src).toBe(true);
+        expect(s.caption.ar && s.caption.en).toBeTruthy();
+      }
+    }
     expect(TOTAL_TESTS).toBe(PROJECTS.reduce((s, p) => s + p.tests, 0));
   });
 });

@@ -21,10 +21,12 @@ const TEST_COUNTS = {
   wajba: 35,
 } as const;
 
+export type Group = "gulf" | "sales" | "saas";
+
 export interface Project {
   id: string;
   repo: string;
-  image: string;
+  groups: Group[];
   stack: string[];
   tests: number;
   need: Record<Lang, string>; // what a client would ask for
@@ -36,28 +38,10 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: "shopcraft",
-    name: "ShopCraft",
-    repo: "shopcraft-ecommerce",
-    image: "work/shopcraft.webp",
-    stack: ["React", "TypeScript", "Django REST", "PostgreSQL", "Redis", "Stripe", "Docker"],
-    tests: TEST_COUNTS.shopcraft,
-    need: { en: "An online store", ar: "متجر إلكتروني" },
-    kind: { en: "E-commerce platform", ar: "منصة تجارة إلكترونية" },
-    summary: {
-      en: "A complete store: catalog with search and filters, cart, coupons, Stripe checkout and an admin dashboard with revenue and low-stock alerts.",
-      ar: "متجر متكامل: كتالوج مع بحث وفلاتر، سلة، كوبونات خصم، دفع عبر Stripe، ولوحة تحكم للمالك تعرض الإيرادات وتنبّه عند نقص المخزون.",
-    },
-    highlights: {
-      en: ["Stock can't be oversold, even when two people buy the last item at once", "Logins kept in httpOnly cookies with CSRF protection", "Catalog cached in Redis for fast pages"],
-      ar: ["لا يمكن بيع منتج نفد، حتى لو اشترى شخصان آخر قطعة في اللحظة نفسها", "تسجيل دخول آمن عبر كوكيز httpOnly مع حماية CSRF", "تخزين مؤقت بـ Redis لصفحات سريعة"],
-    },
-  },
-  {
     id: "fatoora",
     name: "Fatoora",
     repo: "Fatoora",
-    image: "work/fatoora.webp",
+    groups: ["gulf", "sales", "saas"],
     stack: ["React", "TypeScript", "Django REST", "PostgreSQL", "ZATCA", "Docker"],
     tests: TEST_COUNTS.fatoora,
     need: { en: "ZATCA e-invoicing", ar: "فوترة إلكترونية (الزكاة)" },
@@ -75,7 +59,7 @@ export const PROJECTS: Project[] = [
     id: "aqari",
     name: "Aqari",
     repo: "Aqari",
-    image: "work/aqari.webp",
+    groups: ["gulf", "sales"],
     stack: ["React", "TypeScript", "Django REST", "PostgreSQL", "Leaflet", "Docker"],
     tests: TEST_COUNTS.aqari,
     need: { en: "A real estate platform", ar: "منصة عقارية" },
@@ -93,7 +77,7 @@ export const PROJECTS: Project[] = [
     id: "wajba",
     name: "Wajba",
     repo: "Wajba",
-    image: "work/wajba.webp",
+    groups: ["gulf", "sales"],
     stack: ["React", "TypeScript", "Flask", "PostgreSQL", "SSE", "Docker"],
     tests: TEST_COUNTS.wajba,
     need: { en: "Restaurant QR ordering", ar: "طلب الطعام عبر QR" },
@@ -108,10 +92,28 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "shopcraft",
+    name: "ShopCraft",
+    repo: "shopcraft-ecommerce",
+    groups: ["sales"],
+    stack: ["React", "TypeScript", "Django REST", "PostgreSQL", "Redis", "Stripe", "Docker"],
+    tests: TEST_COUNTS.shopcraft,
+    need: { en: "An online store", ar: "متجر إلكتروني" },
+    kind: { en: "E-commerce platform", ar: "منصة تجارة إلكترونية" },
+    summary: {
+      en: "A complete store: catalog with search and filters, cart, coupons, Stripe checkout and an admin dashboard with revenue and low-stock alerts.",
+      ar: "متجر متكامل: كتالوج مع بحث وفلاتر، سلة، كوبونات خصم، دفع عبر Stripe، ولوحة تحكم للمالك تعرض الإيرادات وتنبّه عند نقص المخزون.",
+    },
+    highlights: {
+      en: ["Stock can't be oversold, even when two people buy the last item at once", "Logins kept in httpOnly cookies with CSRF protection", "Catalog cached in Redis for fast pages"],
+      ar: ["لا يمكن بيع منتج نفد، حتى لو اشترى شخصان آخر قطعة في اللحظة نفسها", "تسجيل دخول آمن عبر كوكيز httpOnly مع حماية CSRF", "تخزين مؤقت بـ Redis لصفحات سريعة"],
+    },
+  },
+  {
     id: "docmind",
     name: "DocMind AI",
     repo: "docmind-ai",
-    image: "work/docmind.webp",
+    groups: ["saas"],
     stack: ["React", "TypeScript", "Flask", "Claude API", "RAG", "Embeddings"],
     tests: TEST_COUNTS.docmind,
     need: { en: "An AI assistant", ar: "مساعد ذكاء اصطناعي" },
@@ -129,7 +131,7 @@ export const PROJECTS: Project[] = [
     id: "teamflow",
     name: "TeamFlow",
     repo: "teamflow-saas",
-    image: "work/teamflow.webp",
+    groups: ["saas"],
     stack: ["React", "TypeScript", "Django", "Channels", "WebSockets", "Redis"],
     tests: TEST_COUNTS.teamflow,
     need: { en: "A team workspace", ar: "نظام لإدارة فريق العمل" },
@@ -147,7 +149,7 @@ export const PROJECTS: Project[] = [
     id: "bookly",
     name: "Bookly",
     repo: "bookly-appointments",
-    image: "work/bookly.webp",
+    groups: ["sales"],
     stack: ["React", "TypeScript", "Flask", "PostgreSQL", "Docker"],
     tests: TEST_COUNTS.bookly,
     need: { en: "A booking system", ar: "نظام حجز مواعيد" },
@@ -165,7 +167,7 @@ export const PROJECTS: Project[] = [
     id: "insightboard",
     name: "InsightBoard",
     repo: "insightboard",
-    image: "work/insightboard.webp",
+    groups: ["saas"],
     stack: ["React", "TypeScript", "Django", "pandas", "Recharts", "PostgreSQL"],
     tests: TEST_COUNTS.insightboard,
     need: { en: "A business dashboard", ar: "لوحة تقارير للأعمال" },
@@ -205,9 +207,16 @@ export const T = {
       ["247", "automated tests across my repos"],
       ["2024", "started freelancing"],
     ],
-    consoleAsk: "What do you need built?",
-    consoleHint: "Pick one to see a real project I built for it.",
-    consoleSee: "Show me this project",
+    pickAsk: "What do you need built?",
+    pickHint: "Pick one to see a real project I built for it.",
+    openGallery: "See all screens",
+    filters: { all: "All projects", gulf: "Gulf market", sales: "Sales & orders", saas: "SaaS & AI" },
+    screens: (n: number) => `${n} screens`,
+    shotOf: (i: number, n: number) => `Screen ${i} of ${n}`,
+    prev: "Previous screen",
+    next: "Next screen",
+    close: "Close",
+    enlarge: "Enlarge screen",
     proof: (tests: number) => `Every project ships with Docker, CI and automated tests (${tests} in the eight featured projects).`,
     workTitle: "Selected work",
     workText: "Each project is complete: interface, API, database, tests and deployment setup. Open the code and see for yourself.",
@@ -295,9 +304,16 @@ export const T = {
       ["247", "اختباراً آلياً في مستودعاتي"],
       ["2024", "بداية عملي مطوّراً مستقلاً"],
     ],
-    consoleAsk: "ماذا تريد أن تبني؟",
-    consoleHint: "اختر واحداً لترى مشروعاً حقيقياً بنيته لهذا الغرض.",
-    consoleSee: "اعرض هذا المشروع",
+    pickAsk: "ماذا تريد أن تبني؟",
+    pickHint: "اختر واحداً لترى مشروعاً حقيقياً بنيته لهذا الغرض.",
+    openGallery: "شاهد كل الشاشات",
+    filters: { all: "كل المشاريع", gulf: "سوق الخليج", sales: "المبيعات والطلبات", saas: "SaaS وذكاء اصطناعي" },
+    screens: (n: number) => (n > 10 ? `${n} شاشة` : `${n} شاشات`),
+    shotOf: (i: number, n: number) => `الشاشة ${i} من ${n}`,
+    prev: "الشاشة السابقة",
+    next: "الشاشة التالية",
+    close: "إغلاق",
+    enlarge: "تكبير الشاشة",
     proof: (tests: number) => `كل مشروع مجهّز بـ Docker وفحص تلقائي واختبارات آلية (${tests} اختباراً في المشاريع الثمانية).`,
     workTitle: "مختارات من أعمالي",
     workText: "كل مشروع متكامل: واجهة، وAPI، وقاعدة بيانات، واختبارات، وإعداد للنشر. الكود متاح؛ افتحه وتحقّق بنفسك.",

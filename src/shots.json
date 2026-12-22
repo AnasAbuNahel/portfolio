@@ -1,0 +1,418 @@
+{
+ "fatoora": [
+  {
+   "src": "work/fatoora/02-dashboard-ar",
+   "phone": false,
+   "caption": {
+    "en": "Dashboard: sales, VAT due and unpaid invoices",
+    "ar": "لوحة التحكم: المبيعات والضريبة المستحقة والفواتير غير المدفوعة"
+   }
+  },
+  {
+   "src": "work/fatoora/05-invoice-ar",
+   "phone": false,
+   "caption": {
+    "en": "A bilingual tax invoice with its ZATCA QR code",
+    "ar": "فاتورة ضريبية بلغتين مع رمز QR الخاص بالهيئة"
+   }
+  },
+  {
+   "src": "work/fatoora/04-editor-ar",
+   "phone": false,
+   "caption": {
+    "en": "Invoice editor with live VAT totals",
+    "ar": "محرر الفاتورة مع حساب الضريبة أثناء الكتابة"
+   }
+  },
+  {
+   "src": "work/fatoora/07-vat-ar",
+   "phone": false,
+   "caption": {
+    "en": "Quarterly VAT return, ready to file",
+    "ar": "الإقرار الضريبي الربع سنوي جاهز للتقديم"
+   }
+  },
+  {
+   "src": "work/fatoora/08-dashboard-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "The same dashboard in English, dark mode",
+    "ar": "اللوحة نفسها بالإنجليزية والوضع الليلي"
+   }
+  },
+  {
+   "src": "work/fatoora/09-invoice-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Issued invoice, locked against edits",
+    "ar": "فاتورة صادرة ومقفلة أمام التعديل"
+   }
+  },
+  {
+   "src": "work/fatoora/10-mobile",
+   "phone": true,
+   "caption": {
+    "en": "Works on a phone",
+    "ar": "يعمل على الجوال"
+   }
+  }
+ ],
+ "aqari": [
+  {
+   "src": "work/aqari/search-map-ar",
+   "phone": false,
+   "caption": {
+    "en": "Map search across Saudi cities",
+    "ar": "البحث على الخريطة في المدن السعودية"
+   }
+  },
+  {
+   "src": "work/aqari/home-ar",
+   "phone": false,
+   "caption": {
+    "en": "Home page with featured listings",
+    "ar": "الصفحة الرئيسية والعقارات المميزة"
+   }
+  },
+  {
+   "src": "work/aqari/listing-ar",
+   "phone": false,
+   "caption": {
+    "en": "Listing page with photos and the broker's contact form",
+    "ar": "صفحة العقار بالصور ونموذج التواصل مع الوسيط"
+   }
+  },
+  {
+   "src": "work/aqari/broker-dashboard-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Broker dashboard: listings, views and leads",
+    "ar": "لوحة الوسيط: الإعلانات والمشاهدات والعملاء المهتمون"
+   }
+  },
+  {
+   "src": "work/aqari/listing-editor-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Listing editor with photo upload",
+    "ar": "محرر الإعلان ورفع الصور"
+   }
+  },
+  {
+   "src": "work/aqari/moderation-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Admin review queue for new listings",
+    "ar": "قائمة مراجعة المشرف للإعلانات الجديدة"
+   }
+  }
+ ],
+ "wajba": [
+  {
+   "src": "work/wajba/kitchen-ar-dark",
+   "phone": false,
+   "caption": {
+    "en": "Kitchen display: new, preparing and ready orders",
+    "ar": "شاشة المطبخ: طلبات جديدة وقيد التحضير وجاهزة"
+   }
+  },
+  {
+   "src": "work/wajba/landing-ar",
+   "phone": false,
+   "caption": {
+    "en": "Restaurant landing page",
+    "ar": "الصفحة التعريفية للمطعم"
+   }
+  },
+  {
+   "src": "work/wajba/orders-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Orders and payments for the shift",
+    "ar": "طلبات الوردية ومدفوعاتها"
+   }
+  },
+  {
+   "src": "work/wajba/reports-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Sales and VAT reports by day and hour",
+    "ar": "تقارير المبيعات والضريبة حسب اليوم والساعة"
+   }
+  },
+  {
+   "src": "work/wajba/item-editor-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Menu editor with options and calories",
+    "ar": "محرر القائمة مع الخيارات والسعرات"
+   }
+  },
+  {
+   "src": "work/wajba/tables-en-dark",
+   "phone": false,
+   "caption": {
+    "en": "Printable QR codes for every table",
+    "ar": "رموز QR قابلة للطباعة لكل طاولة"
+   }
+  },
+  {
+   "src": "work/wajba/menu-ar-mobile",
+   "phone": true,
+   "caption": {
+    "en": "The guest's menu after scanning",
+    "ar": "قائمة الضيف بعد مسح الرمز"
+   }
+  },
+  {
+   "src": "work/wajba/item-sheet-ar",
+   "phone": true,
+   "caption": {
+    "en": "Choosing options for a dish",
+    "ar": "اختيار إضافات الطبق"
+   }
+  },
+  {
+   "src": "work/wajba/track-ready-ar",
+   "phone": true,
+   "caption": {
+    "en": "Live order tracking",
+    "ar": "تتبّع الطلب مباشرة"
+   }
+  }
+ ],
+ "shopcraft": [
+  {
+   "src": "work/shopcraft/home",
+   "phone": false,
+   "caption": {
+    "en": "Store front",
+    "ar": "واجهة المتجر"
+   }
+  },
+  {
+   "src": "work/shopcraft/product",
+   "phone": false,
+   "caption": {
+    "en": "Product page",
+    "ar": "صفحة المنتج"
+   }
+  },
+  {
+   "src": "work/shopcraft/checkout",
+   "phone": false,
+   "caption": {
+    "en": "Checkout with coupons and Stripe",
+    "ar": "الدفع مع كوبونات الخصم وStripe"
+   }
+  },
+  {
+   "src": "work/shopcraft/dashboard",
+   "phone": false,
+   "caption": {
+    "en": "Owner dashboard: revenue and low stock",
+    "ar": "لوحة المالك: الإيرادات ونقص المخزون"
+   }
+  },
+  {
+   "src": "work/shopcraft/home-dark",
+   "phone": false,
+   "caption": {
+    "en": "Dark mode",
+    "ar": "الوضع الليلي"
+   }
+  },
+  {
+   "src": "work/shopcraft/mobile",
+   "phone": true,
+   "caption": {
+    "en": "Shopping on a phone",
+    "ar": "التسوق من الجوال"
+   }
+  }
+ ],
+ "docmind": [
+  {
+   "src": "work/docmind/answer",
+   "phone": false,
+   "caption": {
+    "en": "An answer with the page it came from",
+    "ar": "إجابة مع رقم الصفحة التي جاءت منها"
+   }
+  },
+  {
+   "src": "work/docmind/home",
+   "phone": false,
+   "caption": {
+    "en": "Your documents library",
+    "ar": "مكتبة المستندات"
+   }
+  },
+  {
+   "src": "work/docmind/register",
+   "phone": false,
+   "caption": {
+    "en": "Sign up",
+    "ar": "إنشاء حساب"
+   }
+  },
+  {
+   "src": "work/docmind/mobile",
+   "phone": true,
+   "caption": {
+    "en": "Chat on a phone",
+    "ar": "المحادثة من الجوال"
+   }
+  }
+ ],
+ "teamflow": [
+  {
+   "src": "work/teamflow/board",
+   "phone": false,
+   "caption": {
+    "en": "Live Kanban board",
+    "ar": "لوحة مهام تتحدّث مباشرة"
+   }
+  },
+  {
+   "src": "work/teamflow/overview",
+   "phone": false,
+   "caption": {
+    "en": "Workspace overview",
+    "ar": "نظرة عامة على مساحة العمل"
+   }
+  },
+  {
+   "src": "work/teamflow/modal",
+   "phone": false,
+   "caption": {
+    "en": "Task details and comments",
+    "ar": "تفاصيل المهمة والتعليقات"
+   }
+  },
+  {
+   "src": "work/teamflow/members",
+   "phone": false,
+   "caption": {
+    "en": "Members and roles",
+    "ar": "الأعضاء والصلاحيات"
+   }
+  },
+  {
+   "src": "work/teamflow/mobile",
+   "phone": true,
+   "caption": {
+    "en": "The board on a phone",
+    "ar": "اللوحة على الجوال"
+   }
+  }
+ ],
+ "bookly": [
+  {
+   "src": "work/bookly/services",
+   "phone": false,
+   "caption": {
+    "en": "Pick a service",
+    "ar": "اختيار الخدمة"
+   }
+  },
+  {
+   "src": "work/bookly/slots",
+   "phone": false,
+   "caption": {
+    "en": "Pick a time that's actually free",
+    "ar": "اختيار وقت متاح فعلاً"
+   }
+  },
+  {
+   "src": "work/bookly/details",
+   "phone": false,
+   "caption": {
+    "en": "Customer details",
+    "ar": "بيانات العميل"
+   }
+  },
+  {
+   "src": "work/bookly/confirmed",
+   "phone": false,
+   "caption": {
+    "en": "Booking confirmed",
+    "ar": "تأكيد الحجز"
+   }
+  },
+  {
+   "src": "work/bookly/admin",
+   "phone": false,
+   "caption": {
+    "en": "Staff agenda for the day",
+    "ar": "جدول الطاقم لليوم"
+   }
+  },
+  {
+   "src": "work/bookly/manage",
+   "phone": false,
+   "caption": {
+    "en": "Customers manage their own booking",
+    "ar": "العميل يدير موعده بنفسه"
+   }
+  },
+  {
+   "src": "work/bookly/mobile",
+   "phone": true,
+   "caption": {
+    "en": "Booking on a phone",
+    "ar": "الحجز من الجوال"
+   }
+  }
+ ],
+ "insightboard": [
+  {
+   "src": "work/insightboard/dashboard",
+   "phone": false,
+   "caption": {
+    "en": "KPIs compared with the previous period",
+    "ar": "المؤشرات مقارنة بالفترة السابقة"
+   }
+  },
+  {
+   "src": "work/insightboard/dashboard-12m",
+   "phone": false,
+   "caption": {
+    "en": "Twelve-month trend",
+    "ar": "اتجاه اثني عشر شهراً"
+   }
+  },
+  {
+   "src": "work/insightboard/customers",
+   "phone": false,
+   "caption": {
+    "en": "Automatic customer segments",
+    "ar": "تقسيم العملاء تلقائياً"
+   }
+  },
+  {
+   "src": "work/insightboard/customer",
+   "phone": false,
+   "caption": {
+    "en": "One customer's history",
+    "ar": "سجل عميل واحد"
+   }
+  },
+  {
+   "src": "work/insightboard/import",
+   "phone": false,
+   "caption": {
+    "en": "CSV import with a row-by-row error report",
+    "ar": "استيراد CSV مع تقرير أخطاء لكل سطر"
+   }
+  },
+  {
+   "src": "work/insightboard/mobile",
+   "phone": true,
+   "caption": {
+    "en": "Reports on a phone",
+    "ar": "التقارير على الجوال"
+   }
+  }
+ ]
+}

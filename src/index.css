@@ -17,7 +17,6 @@
   --color-sea-deep: #083a50;
   --font-sans: var(--font-body);
   --font-head: var(--font-heading);
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
@@ -32,8 +31,8 @@
   --accent-strong: #0b4f6c; /* filled buttons (white text) */
   --olive: #56662a;
   --shadow: 0 28px 60px -32px rgb(8 58 80 / 0.45);
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-heading: "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --font-heading: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
 }
 
 .dark {
@@ -52,14 +51,10 @@
 
 /* Arabic: Readex Pro, a slightly larger size and generous leading. No letter-spacing,
    because tracking breaks the joins between Arabic letters. */
-[lang="ar"] {
-  --font-body: "Readex Pro", "IBM Plex Sans", system-ui, sans-serif;
-  --font-heading: "Readex Pro", "IBM Plex Sans", system-ui, sans-serif;
-}
 [lang="ar"] body { font-size: 1.0625rem; line-height: 1.9; }
 [lang="ar"] * { letter-spacing: 0 !important; }
 [lang="ar"] :is(h1, h2, h3) { line-height: 1.4; }
-[lang="ar"] .copy { font-weight: 300; line-height: 2; }
+[lang="ar"] .copy { line-height: 2; }
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -85,7 +80,34 @@
 }
 @utility card { @apply rounded-2xl border border-line bg-surface; }
 
-@keyframes caret { 50% { opacity: 0; } }
-.caret::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-inline-start: 2px; vertical-align: -.15em; background: #f2c14e; animation: caret 1s steps(1) infinite; }
-@keyframes found { from { box-shadow: 0 0 0 0 rgb(242 193 78 / .9); } to { box-shadow: 0 0 0 18px rgb(242 193 78 / 0); } }
-.found { animation: found 1.2s ease-out 2; }
+
+/* The showroom: a dark gallery room in both themes, so the screens carry the colour. */
+.room { background: #062c3d; color: #fff; }
+.dark .room { background: #040f16; }
+.room :focus-visible { outline-color: #f2c14e; }
+
+@utility arrow {
+  @apply absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-[#13202b] shadow-lg transition hover:bg-sun;
+}
+
+/* Hero stack: fans out once on load, then leans toward the pointer. */
+.stack-tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .25s ease-out; }
+.stack-back  { transform: translateZ(-60px) rotate(3deg); }
+.stack-front { transform: translateZ(0); }
+.stack-phone { transform: translateZ(50px) rotate(-4deg); }
+[dir="rtl"] .stack-back  { transform: translateZ(-60px) rotate(-3deg); }
+[dir="rtl"] .stack-phone { transform: translateZ(50px) rotate(4deg); }
+@keyframes fan-in { from { opacity: 0; translate: 0 28px; } }
+.stack-back  { animation: fan-in .7s cubic-bezier(.2,.7,.2,1) both; }
+.stack-front { animation: fan-in .7s .08s cubic-bezier(.2,.7,.2,1) both; }
+.stack-phone { animation: fan-in .7s .18s cubic-bezier(.2,.7,.2,1) both; }
+
+/* A new screen settles into place when the visitor switches. */
+@keyframes swap { from { opacity: 0; scale: .985; } }
+.swap { animation: swap .35s ease-out both; }
+
+dialog.viewer[open] { animation: swap .2s ease-out; }
+dialog.viewer::backdrop { backdrop-filter: blur(6px); }
+/* Fade the end of the project rail so it reads as scrollable, in either direction. */
+.rail { mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent); }
+[dir="rtl"] .rail { mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent); }
