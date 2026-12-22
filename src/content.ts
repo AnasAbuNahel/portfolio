@@ -1,13 +1,8 @@
+import type { Profile } from "./profile";
+
 export type Lang = "en" | "ar";
 
-export const CONTACT = {
-  whatsapp: "972566838121",
-  whatsappDisplay: "+972 56 683 8121",
-  email: "anasabunahel8@gmail.com",
-  linkedin: "https://www.linkedin.com/in/anas-abu-nahel-000188216",
-  github: "https://github.com/AnasAbuNahel",
-  cv: `${import.meta.env.BASE_URL}AnasAbuNahel_CV_FullStack_2026.pdf`,
-};
+export const CV_URL = `${import.meta.env.BASE_URL}AnasAbuNahel_CV_FullStack_2026.pdf`;
 
 /** Automated test counts per repository (from each project's test suite). */
 const TEST_COUNTS = {
@@ -183,30 +178,25 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const EARLIER = [
-  { name: "Beneficiary Manager", repo: "beneficiary-manager", stack: "Django · SQLite · openpyxl", text: { en: "Register and manage programme beneficiaries with duplicate detection, bulk CSV import and Excel export.", ar: "تسجيل وإدارة المستفيدين مع كشف التكرار، واستيراد CSV دفعة واحدة، وتصدير Excel." } },
-  { name: "Data Cleaning API", repo: "data-cleaning-api", stack: "Flask · pandas", text: { en: "Send a CSV, get it back clean: phones and dates standardised, invalid IDs flagged, duplicates removed.", ar: "أرسل ملف CSV واستلمه نظيفاً: توحيد الأرقام والتواريخ، وتمييز الهويات غير الصحيحة، وحذف التكرار." } },
-];
+/** Short descriptions for repositories outside the featured projects; any other repository shows its GitHub description. */
+export const REPO_TEXT: Record<string, Record<Lang, string>> = {
+  "beneficiary-manager": { en: "Register and manage programme beneficiaries with duplicate detection, bulk CSV import and Excel export.", ar: "تسجيل وإدارة المستفيدين مع كشف التكرار، واستيراد CSV دفعة واحدة، وتصدير Excel." },
+  "data-cleaning-api": { en: "Send a CSV, get it back clean: phones and dates standardised, invalid IDs flagged, duplicates removed.", ar: "أرسل ملف CSV واستلمه نظيفاً: توحيد الأرقام والتواريخ، وتمييز الهويات غير الصحيحة، وحذف التكرار." },
+  sanad: { en: "Ask your documents in Arabic or English and see the exact passages behind each answer.", ar: "اسأل مستنداتك بالعربية أو الإنجليزية، وشاهد المقاطع التي استندت إليها كل إجابة." },
+  "daily-builds": { en: "Small web tools, one folder per project, all running in the browser.", ar: "أدوات ويب صغيرة، كل مجلد مشروع مستقل يعمل في المتصفح." },
+  portfolio: { en: "This website, including the editor I update it with.", ar: "هذا الموقع، مع لوحة التعديل التي أحدّثه بها." },
+};
 
 export const T = {
   en: {
     dir: "ltr",
-    nav: { work: "Work", services: "Services", about: "About", contact: "Contact" },
+    nav: { top: "Home", work: "Projects", daily: "Daily builds", github: "On GitHub", services: "Services", about: "About", contact: "Contact" },
     langSwitch: "العربية",
     themeLight: "Switch to light mode",
     themeDark: "Switch to dark mode",
     whatsapp: "WhatsApp me",
-    role: "Full-stack developer · React · Django · Flask · AI",
-    heroTitle: "I build the web apps businesses run on.",
-    heroText: "Online stores, AI assistants, ZATCA e-invoicing, restaurant ordering, booking systems and dashboards: designed, built and tested end to end, so they're secure and fast from day one.",
     heroPrimary: "Start a project",
     heroSecondary: "See my work",
-    available: "Available for freelance projects and full-time roles, remote or in the GCC",
-    stats: [
-      ["8", "complete projects, code public"],
-      ["247", "automated tests across my repos"],
-      ["2024", "started freelancing"],
-    ],
     pickAsk: "What do you need built?",
     pickHint: "Pick one to see a real project I built for it.",
     openGallery: "See all screens",
@@ -217,7 +207,7 @@ export const T = {
     next: "Next screen",
     close: "Close",
     enlarge: "Enlarge screen",
-    proof: (tests: number) => `Every project ships with Docker, CI and automated tests (${tests} in the eight featured projects).`,
+    proof: (tests: number) => `Every project ships with Docker, CI and automated tests: ${tests} tests in total.`,
     workTitle: "Selected work",
     workText: "Each project is complete: interface, API, database, tests and deployment setup. Open the code and see for yourself.",
     viewCode: "View code",
@@ -225,7 +215,16 @@ export const T = {
     labTitle: "Daily builds",
     labText: "Small, useful tools I build and publish one at a time. Each one runs in your browser, so try it right here.",
     labTry: "Try it live",
-    earlierTitle: "Earlier projects",
+    menu: "Sections",
+    edit: "Edit this site",
+    githubTitle: "Everything on my GitHub",
+    githubText: "All my public repositories, newest activity first. The list refreshes itself every day.",
+    githubSearch: "Search repositories",
+    githubAll: "All languages",
+    githubNone: "No repository matches. Try another word or language.",
+    githubMore: (n: number) => `Show all ${n} repositories`,
+    githubUpdated: "Updated",
+    githubProfile: "Open my GitHub profile",
     whyTitle: "Why clients work with me",
     why: [
       ["Security by default", "Protected logins, CSRF protection, rate limits and role-based access are part of the first version, not an extra."],
@@ -234,14 +233,6 @@ export const T = {
       ["You always know where things stand", "Weekly demos you can click through, plain-language updates, and a handover guide at the end."],
     ],
     servicesTitle: "What I can build for you",
-    services: [
-      ["Online stores", "Catalog, cart, online payments, coupons and an admin dashboard that shows what's selling."],
-      ["AI assistants", "Chatbots that answer from your own documents and data, and show where each answer came from."],
-      ["Booking & scheduling", "Appointments, reservations and reminders for clinics, salons and service businesses."],
-      ["Dashboards & reports", "Spreadsheets and databases turned into clear charts, KPIs and exports."],
-      ["SaaS & internal tools", "Multi-user apps with roles, real-time updates and an activity log."],
-      ["APIs & integrations", "REST APIs, payment gateways, email and third-party services, connected reliably."],
-    ],
     processTitle: "How we'll work",
     process: [
       ["Talk", "A short call or chat to understand your business, users and deadline."],
@@ -250,25 +241,8 @@ export const T = {
       ["Launch", "Deployment, a handover guide and support after go-live."],
     ],
     aboutTitle: "About me",
-    about: [
-      "I'm Anas Abu Nahel, a full-stack developer from Gaza, Palestine. I hold a bachelor's degree in Information Technology (Software Development) from the Islamic University of Gaza and have worked as a freelance developer since 2024.",
-      "Before that I worked with data as a Data & Information Officer, cleaning and validating records and building reports. It taught me to care about details: validated input, clear error messages, and numbers that add up.",
-    ],
     timelineTitle: "Experience & education",
-    timeline: [
-      ["2024 – now", "Full-Stack Developer, freelance", "Web applications with React, Django and Flask for remote clients."],
-      ["2025", "B.IT, Software Development", "Islamic University of Gaza · Grade: Very Good"],
-      ["2023", "Data & Information Officer", "Amjaad Association (ACCDA), Gaza: databases, data quality and reporting."],
-    ],
     skillsTitle: "Tools I use",
-    skills: [
-      ["Front end", "React, TypeScript, JavaScript, Tailwind CSS, React Query"],
-      ["Back end", "Python, Django, Django REST Framework, Flask, WebSockets"],
-      ["AI", "Claude API, retrieval-augmented generation (RAG), embeddings"],
-      ["Data", "PostgreSQL, MySQL, Redis, pandas, SQL"],
-      ["Delivery", "Docker, GitHub Actions, pytest, Vitest, Linux"],
-    ],
-    languages: "Languages: Arabic (native), English (intermediate)",
     contactTitle: "Let's build your project",
     contactText: "Tell me what you need in a few lines. I usually reply the same day.",
     formName: "Your name",
@@ -283,30 +257,21 @@ export const T = {
     formNote: "WhatsApp opens with your message ready to send. Nothing you type is stored on this site.",
     orReach: "Or contact me directly",
     downloadCv: "Download CV (PDF)",
-    footer: "Designed and built by Anas Abu Nahel.",
-    waGreeting: "Hello Anas, I found your portfolio.",
+    footer: (name: string) => `Designed and built by ${name}.`,
+    waGreeting: (name: string) => `Hello ${name}, I found your portfolio.`,
     waNeed: "I need",
     waBudget: "Budget",
     waName: "My name is",
   },
   ar: {
     dir: "rtl",
-    nav: { work: "أعمالي", services: "خدماتي", about: "من أنا", contact: "تواصل معي" },
+    nav: { top: "الرئيسية", work: "المشاريع", daily: "أعمال يومية", github: "على جيت هب", services: "الخدمات", about: "من أنا", contact: "تواصل معي" },
     langSwitch: "English",
     themeLight: "التبديل إلى الوضع النهاري",
     themeDark: "التبديل إلى الوضع الليلي",
     whatsapp: "راسلني واتساب",
-    role: "مطوّر Full-Stack · React · Django · Flask · ذكاء اصطناعي",
-    heroTitle: "أبني تطبيقات ويب تعتمد عليها أعمالك.",
-    heroText: "متاجر إلكترونية، ومساعدون بالذكاء الاصطناعي، وفوترة إلكترونية متوافقة مع الزكاة، وأنظمة طلب للمطاعم، وأنظمة حجز، ولوحات تقارير؛ أصمّمها وأبنيها وأختبرها كاملةً، لتكون آمنة وسريعة من اليوم الأول.",
     heroPrimary: "ابدأ مشروعك",
     heroSecondary: "شاهد أعمالي",
-    available: "متاح لمشاريع العمل الحر والوظائف بدوام كامل، عن بُعد أو في دول الخليج",
-    stats: [
-      ["8", "مشاريع متكاملة والكود متاح للجميع"],
-      ["247", "اختباراً آلياً في مستودعاتي"],
-      ["2024", "بداية عملي مطوّراً مستقلاً"],
-    ],
     pickAsk: "ماذا تريد أن تبني؟",
     pickHint: "اختر واحداً لترى مشروعاً حقيقياً بنيته لهذا الغرض.",
     openGallery: "شاهد كل الشاشات",
@@ -317,7 +282,7 @@ export const T = {
     next: "الشاشة التالية",
     close: "إغلاق",
     enlarge: "تكبير الشاشة",
-    proof: (tests: number) => `كل مشروع مجهّز بـ Docker وفحص تلقائي واختبارات آلية (${tests} اختباراً في المشاريع الثمانية).`,
+    proof: (tests: number) => `كل مشروع مجهّز بـ Docker وفحص تلقائي واختبارات آلية، ومجموعها ${tests} اختباراً.`,
     workTitle: "مختارات من أعمالي",
     workText: "كل مشروع متكامل: واجهة، وAPI، وقاعدة بيانات، واختبارات، وإعداد للنشر. الكود متاح؛ افتحه وتحقّق بنفسك.",
     viewCode: "شاهد الكود",
@@ -325,7 +290,16 @@ export const T = {
     labTitle: "أعمال يومية",
     labText: "أدوات صغيرة ومفيدة أبنيها وأنشرها تباعاً. كلها تعمل في متصفحك، فجرّبها مباشرة من هنا.",
     labTry: "جرّبها الآن",
-    earlierTitle: "مشاريع سابقة",
+    menu: "الأقسام",
+    edit: "تعديل الموقع",
+    githubTitle: "كل مشاريعي على جيت هب",
+    githubText: "كل مستودعاتي العامة، الأحدث نشاطاً أولاً. تتحدّث القائمة تلقائياً كل يوم.",
+    githubSearch: "ابحث في المستودعات",
+    githubAll: "كل اللغات",
+    githubNone: "لا يوجد مستودع مطابق. جرّب كلمة أو لغة أخرى.",
+    githubMore: (n: number) => `عرض كل المستودعات (${n})`,
+    githubUpdated: "آخر تحديث",
+    githubProfile: "افتح حسابي على جيت هب",
     whyTitle: "لماذا يعمل العملاء معي",
     why: [
       ["الأمان أساس العمل", "تسجيل دخول محمي، وحماية من هجمات CSRF، وتحديد لعدد الطلبات، وصلاحيات لكل مستخدم؛ كلها من النسخة الأولى لا إضافةً لاحقة."],
@@ -334,14 +308,6 @@ export const T = {
       ["وضوح في كل مرحلة", "عرض أسبوعي تجرّبه بنفسك، وتحديثات بلغة بسيطة، ودليل تسليم في النهاية."],
     ],
     servicesTitle: "ما الذي يمكنني بناؤه لك",
-    services: [
-      ["المتاجر الإلكترونية", "كتالوج وسلة مشتريات ودفع إلكتروني وكوبونات، ولوحة تحكم تعرض ما يُباع أكثر."],
-      ["مساعدو الذكاء الاصطناعي", "شات بوت يجيب من مستنداتك وبياناتك، ويوضّح مصدر كل إجابة."],
-      ["الحجوزات والمواعيد", "مواعيد وحجوزات وتذكيرات للعيادات والصالونات وشركات الخدمات."],
-      ["لوحات التقارير", "تحويل ملفات Excel وقواعد البيانات إلى رسوم بيانية ومؤشرات وتقارير واضحة."],
-      ["أنظمة SaaS والأدوات الداخلية", "تطبيقات متعددة المستخدمين بصلاحيات وتحديث فوري وسجلّ للنشاط."],
-      ["الـ API والتكاملات", "واجهات REST، وبوابات الدفع، والبريد الإلكتروني، وربط موثوق بالخدمات الخارجية."],
-    ],
     processTitle: "كيف سنعمل معاً",
     process: [
       ["نتحدّث", "مكالمة أو محادثة قصيرة لفهم عملك وعملائك والموعد المطلوب."],
@@ -350,25 +316,8 @@ export const T = {
       ["نُطلق", "نشر المشروع، ودليل تسليم، ودعم بعد الإطلاق."],
     ],
     aboutTitle: "من أنا",
-    about: [
-      "أنا أنس أبو نحل، مطوّر Full-Stack من غزة، فلسطين. حاصل على بكالوريوس تكنولوجيا المعلومات (تخصص تطوير البرمجيات) من الجامعة الإسلامية بغزة، وأعمل مطوّراً مستقلاً منذ عام 2024.",
-      "قبل ذلك عملت في مجال البيانات مسؤولاً للبيانات والمعلومات: أنظّف السجلات وأتحقق من صحتها وأبني التقارير. تعلّمت من ذلك الاهتمام بالتفاصيل: مدخلات مُتحقَّق منها، ورسائل خطأ واضحة، وأرقام دقيقة.",
-    ],
     timelineTitle: "الخبرة والتعليم",
-    timeline: [
-      ["2024 – الآن", "مطوّر Full-Stack مستقل", "تطبيقات ويب لعملاء عن بُعد باستخدام React، Django، Flask."],
-      ["2025", "بكالوريوس تكنولوجيا المعلومات – تطوير البرمجيات", "الجامعة الإسلامية بغزة · التقدير: جيد جداً"],
-      ["2023", "مسؤول بيانات ومعلومات", "جمعية أمجاد (ACCDA)، غزة: قواعد البيانات وجودة البيانات والتقارير."],
-    ],
     skillsTitle: "الأدوات التي أستخدمها",
-    skills: [
-      ["الواجهات", "React، TypeScript، JavaScript، Tailwind CSS، React Query"],
-      ["الخوادم", "Python، Django، Django REST Framework، Flask، WebSockets"],
-      ["الذكاء الاصطناعي", "Claude API، RAG، Embeddings"],
-      ["البيانات", "PostgreSQL، MySQL، Redis، pandas، SQL"],
-      ["التسليم", "Docker، GitHub Actions، pytest، Vitest، Linux"],
-    ],
-    languages: "اللغات: العربية (اللغة الأم)، الإنجليزية (متوسط)",
     contactTitle: "لنبدأ مشروعك",
     contactText: "أخبرني بما تحتاجه في بضعة أسطر، وعادةً أردّ في اليوم نفسه.",
     formName: "اسمك",
@@ -383,8 +332,8 @@ export const T = {
     formNote: "سيفتح واتساب ورسالتك جاهزة للإرسال. لا يُحفظ أي شيء تكتبه على هذا الموقع.",
     orReach: "أو تواصل معي مباشرة",
     downloadCv: "تحميل السيرة الذاتية (PDF)",
-    footer: "صمّمه وبرمجه أنس أبو نحل.",
-    waGreeting: "مرحباً أنس، شاهدت موقعك.",
+    footer: (name: string) => `صمّمه وبرمجه ${name}.`,
+    waGreeting: (name: string) => `مرحباً ${name}، شاهدت موقعك.`,
     waNeed: "أحتاج",
     waBudget: "الميزانية",
     waName: "اسمي",
@@ -393,16 +342,20 @@ export const T = {
 
 export type Copy = (typeof T)[Lang];
 
-export function whatsappLink(lang: Lang, form: { name: string; need: string; budget: string; details: string }): string {
+export function whatsappLink(lang: Lang, profile: Profile, form: { name: string; need: string; budget: string; details: string }): string {
   const t = T[lang];
   const lines = [
-    t.waGreeting,
+    t.waGreeting(profile.name[lang].split(" ")[0]),
     form.name && `${t.waName}: ${form.name}`,
     form.need && `${t.waNeed}: ${form.need}`,
     form.budget && `${t.waBudget}: ${form.budget}`,
     form.details,
   ].filter(Boolean);
-  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+  return `https://wa.me/${profile.contact.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-export const TOTAL_TESTS = PROJECTS.reduce((s, p) => s + p.tests, 0);
+/** The featured projects the owner chose to show, in their order. */
+export const shownProjects = (profile: Profile): Project[] => {
+  const list = profile.projects.flatMap((id) => PROJECTS.filter((p) => p.id === id));
+  return list.length > 0 ? list : PROJECTS;
+};

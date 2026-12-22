@@ -8,19 +8,19 @@ const day = (iso: string, lang: Lang): string =>
 
 function Entry({ item, lang, t, lead }: { item: LabItem; lang: Lang; t: Copy; lead: boolean }): ReactElement {
   return (
-    <article className={lead ? "grid items-center gap-8 lg:grid-cols-12 lg:gap-12" : ""}>
+    <article className={lead ? "grid items-center gap-8 xl:grid-cols-12 xl:gap-12" : ""}>
       <a href={demoUrl(item, lang)} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden
-        className={`block overflow-hidden rounded-2xl border border-line transition hover:border-accent ${lead ? "shadow-[var(--shadow)] lg:col-span-7" : ""}`}>
+        className={`block overflow-hidden rounded-3xl border-2 border-line transition hover:border-accent ${lead ? "shadow-[var(--shadow)] xl:col-span-7" : ""}`}>
         <img src={coverUrl(item, lang)} alt="" width={1600} height={1000} loading="lazy" className="block h-auto w-full" />
       </a>
-      <div className={lead ? "min-w-0 lg:col-span-5" : "mt-5"}>
+      <div className={lead ? "min-w-0 xl:col-span-5" : "mt-5"}>
         <p className="text-sm text-muted"><time dateTime={item.date}>{day(item.date, lang)}</time></p>
-        <h3 className={`mt-1 font-semibold ${lead ? "text-3xl" : "text-xl"}`}>{item.name[lang]}</h3>
-        <p className="mt-1 font-medium text-olive">{item.kind[lang]}</p>
+        <h3 className={`mt-1 font-bold ${lead ? "text-3xl" : "text-xl"}`}>{item.name[lang]}</h3>
+        <p className="mt-1 font-semibold text-accent">{item.kind[lang]}</p>
         <p className="copy mt-3 leading-relaxed text-muted">{item.text[lang]}</p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <a href={demoUrl(item, lang)} target="_blank" rel="noreferrer" className="btn-sea px-4 py-2.5"><Play className="size-4 rtl:-scale-x-100" aria-hidden /> {t.labTry}<span className="sr-only">: {item.name[lang]}</span></a>
-          <a href={codeUrl(item)} target="_blank" rel="noreferrer" className="btn-line px-4 py-2.5"><Github className="size-4" aria-hidden /> {t.viewCode}<span className="sr-only">: {item.name[lang]}</span></a>
+          <a href={demoUrl(item, lang)} target="_blank" rel="noreferrer" className="btn-sea"><Play className="size-4 rtl:-scale-x-100" aria-hidden /> {t.labTry}<span className="sr-only">: {item.name[lang]}</span></a>
+          <a href={codeUrl(item)} target="_blank" rel="noreferrer" className="btn-line"><Github className="size-4" aria-hidden /> {t.viewCode}<span className="sr-only">: {item.name[lang]}</span></a>
         </div>
         <p className="mt-3 text-sm text-muted">{t.testsLabel(item.tests)}</p>
       </div>
@@ -32,10 +32,10 @@ function Entry({ item, lang, t, lead }: { item: LabItem; lang: Lang; t: Copy; le
 export function Lab({ lang, t }: { lang: Lang; t: Copy }): ReactElement {
   const [newest, ...rest] = LAB;
   return (
-    <section id="lab" className="wrap pb-10 pt-24">
+    <section id="daily" className="wrap py-20">
       <div className="max-w-2xl">
-        <h2 className="text-3xl font-semibold tracking-tight sm:text-[2.5rem] sm:leading-[1.12]">{t.labTitle}</h2>
-        <p className="copy mt-4 text-lg text-muted">{t.labText}</p>
+        <h2 className="title">{t.labTitle}</h2>
+        <p className="copy mt-3 text-lg text-muted">{t.labText}</p>
       </div>
       <div className="mt-12"><Entry item={newest} lang={lang} t={t} lead /></div>
       {rest.length > 0 && (
