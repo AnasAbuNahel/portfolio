@@ -1,6 +1,7 @@
 import { Languages, MessageCircle, Moon, Sun } from "lucide-react";
 import { useEffect, useState, type ReactElement } from "react";
 import { HeroPicker, HeroStack, Lightbox, Showroom } from "./components/Gallery";
+import { Lab } from "./components/Lab";
 import { About, Contact, Earlier, Process, Services, Why } from "./components/Sections";
 import { CONTACT, PROJECTS, T, TOTAL_TESTS, type Lang } from "./content";
 
@@ -136,6 +137,7 @@ export default function App(): ReactElement {
         </div>
 
         <Showroom lang={lang} t={t} activeId={activeId} onPick={setActiveId} onOpen={open} />
+        <Lab lang={lang} t={t} />
         <Earlier lang={lang} t={t} />
         <Why t={t} />
         <Services t={t} />
