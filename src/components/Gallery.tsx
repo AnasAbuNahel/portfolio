@@ -1,6 +1,6 @@
-import { Check, ChevronLeft, ChevronRight, Expand, Github, Images, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Expand, Github, Images, Play, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactElement } from "react";
-import { PROJECTS, type Copy, type Group, type Lang, type Project } from "../content";
+import { demoLink, PROJECTS, type Copy, type Group, type Lang, type Project } from "../content";
 import { full, phoneOf, shotsOf, thumb, wideOf, type Shot } from "../shots";
 
 const SWIPE_PX = 50;
@@ -68,9 +68,12 @@ export function HeroPicker({ lang, t, projects, activeId, onPick, onOpen }: { la
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t.pickAsk}>
         {projects.map((q) => <button key={q.id} type="button" aria-pressed={q.id === p.id} onClick={() => onPick(q.id)} className="chip">{q.need[lang]}</button>)}
       </div>
-      <button type="button" onClick={() => onOpen(p.id, 0)} className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline">
-        <Images className="size-4" aria-hidden /> {t.openGallery}: <bdi>{p.name}</bdi> ({t.screens(shotsOf(p.id).length)})
-      </button>
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a href={demoLink(p.id)} target="_blank" rel="noreferrer" className="btn-sea"><Play className="size-4 rtl:-scale-x-100" aria-hidden /> {t.tryIt}: <bdi>{p.name}</bdi></a>
+        <button type="button" onClick={() => onOpen(p.id, 0)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-accent underline-offset-4 hover:underline">
+          <Images className="size-4" aria-hidden /> {t.openGallery} ({t.screens(shotsOf(p.id).length)})
+        </button>
+      </div>
     </div>
   );
 }
@@ -106,13 +109,13 @@ export function HeroStack({ lang, t, activeId, onOpen }: { lang: Lang; t: Copy; 
           </button>
         )}
         {wide[0] && (
-          <button type="button" onClick={() => onOpen(p.id, 0)} aria-label={`${p.name}: ${t.openGallery}`}
-            className="stack-front group absolute bottom-[6%] start-0 w-[86%] cursor-zoom-in">
+          <a href={demoLink(p.id)} target="_blank" rel="noreferrer" aria-label={`${t.tryIt}: ${p.name}`}
+            className="stack-front group absolute bottom-[6%] start-0 w-[86%] ">
             <BrowserFrame label={p.name}><Img shot={wide[0]} lang={lang} eager /></BrowserFrame>
             <span className="absolute end-3 top-10 grid size-9 place-items-center rounded-full bg-black/55 text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
               <Expand className="size-4" aria-hidden />
             </span>
-          </button>
+          </a>
         )}
         {phone && (
           <button type="button" tabIndex={-1} aria-hidden onClick={() => onOpen(p.id, all.indexOf(phone))}
@@ -175,7 +178,7 @@ export function Showroom({ lang, t, projects, github, activeId, onPick, onOpen }
         <div className="min-w-0">
           <div className="on-panel rounded-[1.75rem] bg-panel p-3 text-white sm:p-6">
             <div className="relative">
-              <button type="button" onClick={() => onOpen(p.id, all.indexOf(shot))} className="group block w-full cursor-zoom-in rounded-[14px]" aria-label={`${t.enlarge}: ${shot.caption[lang]}`}>
+              <a href={demoLink(p.id)} target="_blank" rel="noreferrer" className="group relative block w-full rounded-[14px]" aria-label={`${t.tryIt}: ${p.name}`}>
                 {shot.phone ? (
                   <div className="grid aspect-[16/10.4] place-items-center rounded-[14px] bg-panel-2">
                     <PhoneFrame className="swap w-[30%]" key={shot.src}><Img shot={shot} lang={lang} large /></PhoneFrame>
@@ -183,9 +186,10 @@ export function Showroom({ lang, t, projects, github, activeId, onPick, onOpen }
                 ) : (
                   <BrowserFrame label={p.name}><div key={shot.src} className="swap"><Img shot={shot} lang={lang} large /></div></BrowserFrame>
                 )}
-                <span className="absolute end-3 top-10 grid size-10 place-items-center rounded-full bg-black/55 text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <Expand className="size-4" aria-hidden />
-                </span>
+                <span aria-hidden className="absolute inset-x-0 bottom-4 flex justify-center"><span className="btn-sun shadow-lg transition group-hover:scale-105"><Play className="size-4 rtl:-scale-x-100" /> {t.tryIt}</span></span>
+              </a>
+              <button type="button" onClick={() => onOpen(p.id, all.indexOf(shot))} aria-label={`${t.enlarge}: ${shot.caption[lang]}`} className="absolute end-2 top-9 grid size-11 place-items-center rounded-full bg-black/60 text-white transition hover:bg-black/80">
+                <Expand className="size-4" aria-hidden />
               </button>
               {all.length > 1 && (
                 <>
@@ -214,9 +218,11 @@ export function Showroom({ lang, t, projects, github, activeId, onPick, onOpen }
               <p className="font-semibold text-accent">{p.kind[lang]}</p>
               <p className="copy mt-3 text-muted">{p.summary[lang]}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a className="btn-sun" href={`${github}/${p.repo}`} target="_blank" rel="noreferrer"><Github className="size-4" aria-hidden /> {t.viewCode}</a>
+                <a className="btn-sun" href={demoLink(p.id)} target="_blank" rel="noreferrer"><Play className="size-4 rtl:-scale-x-100" aria-hidden /> {t.tryIt}</a>
+                <a className="btn-line" href={`${github}/${p.repo}`} target="_blank" rel="noreferrer"><Github className="size-4" aria-hidden /> {t.viewCode}</a>
                 <button type="button" onClick={() => onOpen(p.id, 0)} className="btn-line"><Images className="size-4" aria-hidden /> {t.openGallery}</button>
               </div>
+              <p className="mt-3 text-[0.95rem] text-muted">{t.tryHint}</p>
             </div>
             <div className="min-w-0">
               <ul className="space-y-3">

@@ -4,6 +4,7 @@ import { SHOTS } from "./shots";
 import { existsSync } from "node:fs";
 import { PROJECTS, shownProjects, T, whatsappLink } from "./content";
 import { problems, PROFILE, type Profile } from "./profile";
+import demos from "../scripts/demo/projects.json";
 import repos from "./repos.json";
 
 describe("content", () => {
@@ -61,5 +62,10 @@ describe("content", () => {
   it("lists only well-formed repositories", () => {
     expect(repos.length).toBeGreaterThan(0);
     for (const r of repos) expect(r.name).toMatch(/^[\w.-]+$/);
+  });
+
+  it("every featured project can be tried, from its own repository", () => {
+    expect(demos.map((d) => [d.id, d.dir]).sort()).toEqual(PROJECTS.map((p) => [p.id, p.repo]).sort());
+    for (const d of demos) expect(d.commit).toMatch(/^[0-9a-f]{40}$/);
   });
 });

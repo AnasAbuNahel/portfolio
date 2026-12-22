@@ -35,6 +35,24 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # The projects visitors can try. Rebuilt once a day so the sample dates stay fresh.
+      - id: day
+        run: echo "today=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - id: demos
+        uses: actions/cache@v4
+        with:
+          path: .demo/out
+          key: demos-${{ hashFiles('scripts/demo/**') }}-${{ steps.day.outputs.today }}
+          restore-keys: demos-${{ hashFiles('scripts/demo/**') }}-
+      - uses: actions/setup-python@v5
+        if: steps.demos.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.13"
+      - name: Build the live demos
+        if: steps.demos.outputs.cache-hit != 'true'
+        # If a rebuild fails, yesterday's demos stay online.
+        run: python scripts/demo/build.py || test -f .demo/out/sw.js
+      - run: cp -r .demo/out dist/demo
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -44,5 +44,5 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), profileMeta(), stripCspInDev()],
   server: { port: 5178 },
   build: { rollupOptions: { input: { main: "index.html", edit: "edit/index.html" } } },
-  test: { environment: "jsdom", globals: true, setupFiles: "./src/test/setup.ts", css: false },
+  test: { include: ["src/**/*.test.{ts,tsx}"], environment: "jsdom", globals: true, setupFiles: "./src/test/setup.ts", css: false },
 });
