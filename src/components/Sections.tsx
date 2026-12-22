@@ -1,9 +1,7 @@
-import { Check, Download, Gauge, Github, Linkedin, Mail, MessageCircle, MessagesSquare, ShieldCheck, TestTubes, type LucideIcon } from "lucide-react";
+import { Download, Gauge, Github, Linkedin, Mail, MessageCircle, MessagesSquare, ShieldCheck, TestTubes, type LucideIcon } from "lucide-react";
 import { useState, type FormEvent, type ReactElement, type ReactNode } from "react";
-import { CONTACT, EARLIER, PROJECTS, whatsappLink, type Copy, type Lang } from "../content";
+import { CONTACT, EARLIER, whatsappLink, type Copy, type Lang } from "../content";
 
-const EVERY_OTHER = 2; // alternate the image side on every other project row
-const isOdd = (n: number): boolean => n % EVERY_OTHER === 1;
 const WHY_ICONS: LucideIcon[] = [ShieldCheck, TestTubes, Gauge, MessagesSquare];
 
 function SectionHead({ title, text }: { title: string; text?: string }): ReactElement {
@@ -15,61 +13,18 @@ function SectionHead({ title, text }: { title: string; text?: string }): ReactEl
   );
 }
 
-export function Work({ lang, t, highlight }: { lang: Lang; t: Copy; highlight: string | null }): ReactElement {
+export function Earlier({ lang, t }: { lang: Lang; t: Copy }): ReactElement {
   return (
-    <section id="work" className="wrap py-24">
-      <SectionHead title={t.workTitle} text={t.workText} />
-      <div className="mt-16 space-y-24">
-        {PROJECTS.map((p, i) => (
-          <article key={p.id} id={`project-${p.id}`} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
-            <a
-              href={`${CONTACT.github}/${p.repo}`}
-              target="_blank"
-              rel="noreferrer"
-              className={`group block overflow-hidden rounded-2xl border border-line bg-surface p-1.5 shadow-[var(--shadow)] lg:col-span-7 ${isOdd(i) ? "lg:order-2" : ""} ${highlight === p.id ? "found" : ""}`}
-              aria-label={`${p.name}: ${t.viewCode}`}
-            >
-              <img src={`${import.meta.env.BASE_URL}${p.image}`} alt={`${p.name}: ${p.kind.en}`} loading="lazy" width={1200} height={750} className="block w-full rounded-xl transition duration-500 group-hover:scale-[1.012]" />
-            </a>
-            <div className="min-w-0 lg:col-span-5">
-              <p className="text-sm font-semibold text-olive">{p.kind[lang]}</p>
-              <h3 className="mt-1 text-3xl font-semibold tracking-tight">{p.name}</h3>
-              <p className="copy mt-4 leading-relaxed text-muted">{p.summary[lang]}</p>
-              <ul className="mt-5 space-y-2.5">
-                {p.highlights[lang].map((h) => (
-                  <li key={h} className="flex gap-2.5 text-[15px]">
-                    <Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden />
-                    <span>{h}</span>
-                  </li>
-                ))}
-              </ul>
-              <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tech stack">
-                {p.stack.map((s) => (
-                  <li key={s} dir="ltr" className="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted">{s}</li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <a className="btn-sea" href={`${CONTACT.github}/${p.repo}`} target="_blank" rel="noreferrer">
-                  <Github className="size-4" aria-hidden /> {t.viewCode}
-                </a>
-                <span className="text-sm text-muted">{t.testsLabel(p.tests)}</span>
-              </div>
-            </div>
-          </article>
+    <section className="wrap py-16">
+      <h3 className="text-xl font-semibold">{t.earlierTitle}</h3>
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+        {EARLIER.map((e) => (
+          <a key={e.repo} href={`${CONTACT.github}/${e.repo}`} target="_blank" rel="noreferrer" className="card group p-5 transition hover:border-accent">
+            <p className="font-semibold group-hover:text-accent">{e.name}</p>
+            <p className="copy mt-1 text-[15px] text-muted">{e.text[lang]}</p>
+            <p className="mt-2 text-sm text-muted" dir="ltr">{e.stack}</p>
+          </a>
         ))}
-      </div>
-
-      <div className="mt-24 border-t border-line pt-10">
-        <h3 className="text-xl font-semibold">{t.earlierTitle}</h3>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          {EARLIER.map((e) => (
-            <a key={e.repo} href={`${CONTACT.github}/${e.repo}`} target="_blank" rel="noreferrer" className="card group p-5 transition hover:border-accent">
-              <p className="font-semibold group-hover:text-accent">{e.name}</p>
-              <p className="copy mt-1 text-[15px] text-muted">{e.text[lang]}</p>
-              <p className="mt-2 text-sm text-muted" dir="ltr">{e.stack}</p>
-            </a>
-          ))}
-        </div>
       </div>
     </section>
   );
