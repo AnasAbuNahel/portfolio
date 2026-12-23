@@ -9,13 +9,13 @@ try { if (!read(`${id}-lang`)) localStorage.setItem(`${id}-lang`, lang); } catch
 
 const T = {
   ar: {
-    title: `نجهّز ${name} لتجربته`, python: "تحميل بيئة التشغيل", app: "تحميل المشروع وبياناته التجريبية", start: "تشغيل الخادم",
+    title: `نجهّز ${name} لتجربته`, python: "تحميل الملفات الأساسية", app: "تحميل المشروع وبياناته التجريبية", start: "تجهيز المشروع",
     note: `يعمل المشروع كاملاً داخل متصفحك. يُحمَّل أول مرة نحو ${size} ميغابايت، ثم يفتح أسرع.`,
     failed: "تعذّر تشغيل المشروع في هذا المتصفح. حدّث المتصفح أو جرّب خارج وضع التصفح الخفي.", again: "إعادة المحاولة", back: "العودة إلى البورتفوليو",
     bar: "نسخة تجريبية", local: "كل ما تفعله هنا يبقى في متصفحك ولا يصل إلى أي أحد. لا تكتب بيانات حقيقية.", accounts: "حسابات الدخول", password: "كلمة المرور", reset: "البدء من جديد", close: "إغلاق", copy: "نسخ", copied: "تم النسخ",
   },
   en: {
-    title: `Getting ${name} ready`, python: "Loading the runtime", app: "Loading the project and its sample data", start: "Starting the server",
+    title: `Getting ${name} ready`, python: "Loading the basics", app: "Loading the project and its sample data", start: "Getting the project ready",
     note: `The whole project runs inside your browser. The first visit downloads about ${size} MB; after that it opens faster.`,
     failed: "This browser couldn't run the project. Update it, or try outside private browsing.", again: "Try again", back: "Back to the portfolio",
     bar: "Demo", local: "Everything you do stays in this browser and reaches nobody. Don't enter real details.", accounts: "Sign-in accounts", password: "Password", reset: "Start over", close: "Close", copy: "Copy", copied: "Copied",
