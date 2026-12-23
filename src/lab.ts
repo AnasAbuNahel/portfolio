@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "lawh",
+    date: "2026-12-23",
+    name: { en: "Lawh", ar: "لوح" },
+    kind: { en: "Sheet cutting planner for joiners", ar: "خطة قصّ الألواح لورش النجارة" },
+    text: {
+      en: "List the pieces a cabinet job needs and see how to cut them from plywood or MDF with less waste. Then follow the plan on the saw, one cut at a time, or print it.",
+      ar: "أدخل قطع الخزائن المطلوبة لترى كيف تُقصّ من ألواح الخشب بهدر أقل، ثم اتبع الخطة على المنشار قصّةً بعد قصّة، أو اطبعها.",
+    },
+    tests: 11,
+  },
+  {
     slug: "mukafaa",
     date: "2026-12-22",
     name: { en: "Mukafaa", ar: "مكافأة" },
