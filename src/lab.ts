@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "maqaad",
+    date: "2026-12-24",
+    name: { en: "Maqaad", ar: "مقاعد" },
+    kind: { en: "Seating planner for weddings and events", ar: "توزيع الضيوف في الأعراس والمناسبات" },
+    text: {
+      en: "Paste the guest list and seat everyone in one click. Families stay together, guests of honour sit near the stage, and people who shouldn't meet never share a table.",
+      ar: "الصق قائمة الضيوف وأجلس الجميع بضغطة واحدة: تبقى كل عائلة معاً، ويجلس كبار الضيوف قرب المنصّة، ولا يجتمع على طاولة من تريد الإبعاد بينهم.",
+    },
+    tests: 10,
+  },
+  {
     slug: "lawh",
     date: "2026-12-23",
     name: { en: "Lawh", ar: "لوح" },
