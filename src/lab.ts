@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "mulsaq",
+    date: "2026-12-25",
+    name: { en: "Mulsaq", ar: "ملصق" },
+    kind: { en: "Price and barcode labels for shops", ar: "ملصقات الأسعار والباركود للمتاجر" },
+    text: {
+      en: "List your products and print bilingual labels with prices and barcodes, on A4 sheets or a label printer. It catches mistyped barcodes and numbers products that have none.",
+      ar: "أدخل منتجاتك واطبع ملصقات بالعربية والإنجليزية فيها السعر والباركود، على ورق A4 أو طابعة ملصقات. تكشف الأداة أخطاء الباركود، وتنشئ رقماً للمنتج الذي لا رقم له.",
+    },
+    tests: 12,
+  },
+  {
     slug: "maqaad",
     date: "2026-12-24",
     name: { en: "Maqaad", ar: "مقاعد" },
