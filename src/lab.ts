@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "mutabaqa",
+    date: "2026-12-26",
+    name: { en: "Mutabaqa", ar: "مطابقة" },
+    kind: { en: "Matching bank deposits to invoices", ar: "مطابقة إيداعات البنك مع الفواتير" },
+    text: {
+      en: "Add your bank statement and your invoices to see which were paid. It matches them by number, name and amount, says why, and leaves anything uncertain for you to decide.",
+      ar: "أضف كشف البنك والفواتير لتعرف ما سُدّد منها. تطابق الأداة بينها بالرقم والاسم والمبلغ، وتذكر السبب، وتترك لك القرار في كل ما هو غير مؤكد.",
+    },
+    tests: 15,
+  },
+  {
     slug: "mulsaq",
     date: "2026-12-25",
     name: { en: "Mulsaq", ar: "ملصق" },
