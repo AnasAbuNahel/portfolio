@@ -9,7 +9,7 @@ const CENTER = 0.5;
 /** Pixel sizes of the generated images (see the screenshot build script). */
 const SIZE = {
   wide: { w: 1600, h: 1000, thumbW: 480, sizes: "(min-width: 1280px) 760px, 92vw" },
-  phone: { w: 600, h: 1200, thumbW: 240, sizes: "200px" },
+  phone: { w: 780, h: 1328, thumbW: 240, sizes: "260px" },
 } as const;
 
 const reducedMotion = (): boolean => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -119,7 +119,7 @@ export function HeroStack({ lang, t, activeId, onOpen }: { lang: Lang; t: Copy; 
         )}
         {phone && (
           <button type="button" tabIndex={-1} aria-hidden onClick={() => onOpen(p.id, all.indexOf(phone))}
-            className="stack-phone absolute bottom-0 end-[4%] w-[24%]">
+            className="stack-phone absolute bottom-0 end-[4%] w-[27%]">
             <PhoneFrame><Img shot={phone} lang={lang} /></PhoneFrame>
           </button>
         )}
@@ -181,7 +181,7 @@ export function Showroom({ lang, t, projects, github, activeId, onPick, onOpen }
               <a href={demoLink(p.id)} target="_blank" rel="noreferrer" className="group relative block w-full rounded-[14px]" aria-label={`${t.tryIt}: ${p.name}`}>
                 {shot.phone ? (
                   <div className="grid aspect-[16/10.4] place-items-center rounded-[14px] bg-panel-2">
-                    <PhoneFrame className="swap w-[30%]" key={shot.src}><Img shot={shot} lang={lang} large /></PhoneFrame>
+                    <PhoneFrame className="swap w-[34%]" key={shot.src}><Img shot={shot} lang={lang} large /></PhoneFrame>
                   </div>
                 ) : (
                   <BrowserFrame label={p.name}><div key={shot.src} className="swap"><Img shot={shot} lang={lang} large /></div></BrowserFrame>
