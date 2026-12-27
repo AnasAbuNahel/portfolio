@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "wardiya",
+    date: "2026-12-27",
+    name: { en: "Wardiya", ar: "وردية" },
+    kind: { en: "Weekly shift planner for small teams", ar: "جدول ورديات أسبوعي للفرق الصغيرة" },
+    text: {
+      en: "Say who can work when and how many people each shift needs. It fills the week, shares the hours, and tells you why any place is still open. Then send the plan on WhatsApp or print it.",
+      ar: "حدّد من يعمل ومتى، وكم موظفاً تحتاج كل وردية. تملأ الأداة جدول الأسبوع وتوازن الساعات، وتذكر سبب أي مكان يبقى شاغراً، ثم ترسل الجدول عبر واتساب أو تطبعه.",
+    },
+    tests: 12,
+  },
+  {
     slug: "mutabaqa",
     date: "2026-12-26",
     name: { en: "Mutabaqa", ar: "مطابقة" },
