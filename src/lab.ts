@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "taklifa",
+    date: "2026-12-28",
+    name: { en: "Taklifa", ar: "تكلفة" },
+    kind: { en: "Dish costs and prices for restaurants", ar: "تكلفة الأطباق وأسعارها للمطاعم" },
+    text: {
+      en: "Enter your ingredients as you buy them and what goes into each dish. It works out the cost of a portion, suggests a price for the shop and for delivery apps, and shows what is left for you.",
+      ar: "أدخل مكوناتك كما تشتريها ومقادير كل طبق. تحسب الأداة تكلفة الحصة، وتقترح سعراً للمحل وآخر لتطبيقات التوصيل، وتبيّن لك كم يبقى من كل سعر.",
+    },
+    tests: 13,
+  },
+  {
     slug: "wardiya",
     date: "2026-12-27",
     name: { en: "Wardiya", ar: "وردية" },
