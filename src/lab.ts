@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "muayana",
+    date: "2026-12-29",
+    name: { en: "Muayana", ar: "معاينة" },
+    kind: { en: "Damage check for rental cars", ar: "معاينة سيارات الإيجار" },
+    text: {
+      en: "Mark scratches and dents on a drawing of the car at pickup and at return. It keeps the old damage apart from the new, adds extra kilometres, fuel and late hours, and tells you how much of the deposit to give back.",
+      ar: "علّم الخدوش والانبعاجات على رسم السيارة عند التسليم والإرجاع. تفصل الأداة الضرر القديم عن الجديد، وتحسب المسافة الزائدة والوقود والتأخير، وتخبرك كم تعيد من التأمين.",
+    },
+    tests: 19,
+  },
+  {
     slug: "taklifa",
     date: "2026-12-28",
     name: { en: "Taklifa", ar: "تكلفة" },
