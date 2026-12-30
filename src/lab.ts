@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "shahna",
+    date: "2026-12-30",
+    name: { en: "Shahna", ar: "شحنة" },
+    kind: { en: "Container loading for importers", ar: "رصّ الحاويات للمستوردين" },
+    text: {
+      en: "Enter the size, weight and number of your cartons. It tells you which container they need, draws the load wall by wall, keeps the weight near the middle, and prints a sheet for the warehouse.",
+      ar: "أدخل مقاسات الكراتين وأوزانها وأعدادها. تخبرك الأداة أي حاوية تكفيها، وترسم الحمولة جداراً بعد جدار، وتقرّب الوزن من المنتصف، وتطبع ورقة عمل للمستودع.",
+    },
+    tests: 19,
+  },
+  {
     slug: "muayana",
     date: "2026-12-29",
     name: { en: "Muayana", ar: "معاينة" },
