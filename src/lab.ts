@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "mishwar",
+    date: "2026-12-31",
+    name: { en: "Mishwar", ar: "مشوار" },
+    kind: { en: "Delivery rounds for shops", ar: "جولات التوصيل للمحلات" },
+    text: {
+      en: "Paste your customers' locations. It shares them between your drivers, puts each round in order, respects the hours customers asked for, and prepares a WhatsApp message for every driver.",
+      ar: "الصق مواقع زبائنك. توزّعها الأداة على السائقين، وترتّب جولة كل سائق، وتراعي الأوقات التي طلبها الزبائن، وتجهّز رسالة واتساب لكل سائق.",
+    },
+    tests: 25,
+  },
+  {
     slug: "shahna",
     date: "2026-12-30",
     name: { en: "Shahna", ar: "شحنة" },
