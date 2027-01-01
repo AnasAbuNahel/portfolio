@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "tasleem",
+    date: "2027-01-01",
+    name: { en: "Tasleem", ar: "تسليم" },
+    kind: { en: "Project schedule for fit-out companies", ar: "جدول المشاريع لشركات التشطيب" },
+    text: {
+      en: "Enter the tasks of a fit-out project. It works out the handover date, marks the tasks that hold it up, shows how long the others can slip, and prepares each crew's dates for WhatsApp.",
+      ar: "أدخل أعمال مشروع التشطيب. تحسب الأداة موعد التسليم، وتبيّن الأعمال التي تؤخّره وكم يحتمل غيرها من التأخير، وتجهّز مواعيد كل فريق لإرسالها عبر واتساب.",
+    },
+    tests: 15,
+  },
+  {
     slug: "mishwar",
     date: "2026-12-31",
     name: { en: "Mishwar", ar: "مشوار" },
