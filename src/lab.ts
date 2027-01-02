@@ -12,6 +12,17 @@ export interface LabItem {
 
 export const LAB: LabItem[] = [
   {
+    slug: "hissa",
+    date: "2027-01-02",
+    name: { en: "Hissa", ar: "حصة" },
+    kind: { en: "Shared costs for apartment buildings", ar: "مصاريف العمارة المشتركة" },
+    text: {
+      en: "Enter a building's monthly costs and split each one equally, by area, by people or by floor. Each flat's window lights up when it pays, and its bill is ready to send by WhatsApp.",
+      ar: "أدخل مصاريف العمارة الشهرية، وقسّم كلاً منها بالتساوي أو حسب المساحة أو السكان أو الطابق. تضيء نافذة كل شقة حين تدفع، وفاتورتها جاهزة للإرسال عبر واتساب.",
+    },
+    tests: 13,
+  },
+  {
     slug: "tasleem",
     date: "2027-01-01",
     name: { en: "Tasleem", ar: "تسليم" },
